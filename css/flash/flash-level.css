@@ -1,6 +1,7 @@
+
 /* =====================================================
    レベル選択
-   藍色・ゴールド背景
+   ロイヤルブルー・ゴールド統一デザイン
 ===================================================== */
 
 #levelSelect {
@@ -13,37 +14,70 @@
   text-align: center;
   color: #ffffff;
 
-  background-color: #034a9b;
-  background-image: url("../../assets/images/level-select-bg.png");
-  background-size: 100% auto;
-  background-position: center top;
-  background-repeat: no-repeat;
-
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
+
+  background: transparent;
+
+  overflow: visible;
 }
 
 /* =====================================================
-   見出し
+   背景画像
+   スクロールしても背景を維持
+===================================================== */
+
+#levelSelect::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background-color: #063b88;
+  background-image: url("../../assets/images/level-select-bg.png");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* =====================================================
+   透明タイトル画像
+   王冠・月桂冠・タイトル文字
+===================================================== */
+
+#levelSelect::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(100%, 1250px);
+  height: clamp(220px, 27vw, 350px);
+
+  z-index: 0;
+  pointer-events: none;
+
+  background-image: url("../../assets/images/level-select-title-transparent.png");
+  background-size: contain;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* =====================================================
+   元の見出しは非表示
+   タイトル画像に文字が含まれているため
 ===================================================== */
 
 #levelSelect h2 {
-  position: relative;
-  z-index: 1;
-
-  margin: 0 0 35px;
-
-  color: #0757a3;
-
-  font-size: clamp(26px, 4vw, 38px);
-  font-weight: 800;
-
-  letter-spacing: 0.08em;
-
-  text-shadow:
-    0 2px 0 rgba(255, 255, 255, 0.9);
+  display: none;
 }
-
 
 /* =====================================================
    レベルボタンエリア
@@ -54,23 +88,25 @@
   z-index: 1;
 
   width: min(1000px, 94%);
-  margin: 0 auto;
+
+  margin: clamp(230px, 27vw, 350px) auto 0;
 
   display: grid;
-
   grid-template-columns: repeat(2, minmax(280px, 1fr));
 
-  gap: 16px;
+  gap: 20px;
 }
-
 
 /* =====================================================
    レベルボタン
+   白・淡い青・ゴールドの光沢
 ===================================================== */
 
 #levelButtons button {
+  position: relative;
+
   width: 100%;
-  min-height: 82px;
+  min-height: 86px;
 
   padding: 16px 22px;
 
@@ -82,30 +118,48 @@
 
   gap: 20px;
 
-  border: 2px solid #8bc8ed;
-  border-radius: 14px;
+  border: 3px solid #e5ad31;
+  border-radius: 18px;
 
   background:
     linear-gradient(
-      135deg,
-      #ffffff 0%,
-      #f4fbff 100%
+      180deg,
+      #fffef8 0%,
+      #fff8e7 38%,
+      #e8f1ff 100%
     );
 
-  color: #102f58;
+  color: #123d80;
 
   box-shadow:
-    0 5px 12px rgba(7, 87, 163, 0.12);
+    inset 0 2px 3px rgba(255,255,255,0.95),
+    inset 0 -3px 5px rgba(85,132,194,0.16),
+    0 3px 0 #a86d0b,
+    0 8px 16px rgba(0,17,61,0.32);
 
   cursor: pointer;
 
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease,
-    border-color 0.18s ease,
-    background 0.18s ease;
+    filter 0.18s ease;
 }
 
+/* =====================================================
+   ボタン内側のライン
+===================================================== */
+
+#levelButtons button::before {
+  content: "";
+
+  position: absolute;
+  inset: 4px;
+
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 12px;
+
+  pointer-events: none;
+}
 
 /* =====================================================
    ホバー
@@ -114,31 +168,26 @@
 #levelButtons button:hover {
   transform: translateY(-3px);
 
-  border-color: #237fb0;
-
-  background:
-    linear-gradient(
-      135deg,
-      #ffffff 0%,
-      #e8f7ff 100%
-    );
+  filter: brightness(1.04);
 
   box-shadow:
-    0 9px 20px rgba(7, 87, 163, 0.20);
+    inset 0 2px 3px rgba(255,255,255,0.95),
+    0 3px 0 #a86d0b,
+    0 12px 22px rgba(0,17,61,0.4);
 }
-
 
 /* =====================================================
    クリック時
 ===================================================== */
 
 #levelButtons button:active {
-  transform: translateY(0);
+  transform: translateY(2px);
 
   box-shadow:
-    0 3px 8px rgba(7, 87, 163, 0.15);
+    inset 0 2px 5px rgba(0,0,0,0.12),
+    0 1px 0 #a86d0b,
+    0 3px 7px rgba(0,17,61,0.25);
 }
-
 
 /* =====================================================
    級・段位
@@ -149,16 +198,16 @@
 
   min-width: 90px;
 
-  color: #0757a3;
+  color: #103d83;
 
-  font-size: 25px;
-  font-weight: 800;
+  font-size: 29px;
+  font-weight: 900;
 
   text-align: left;
-
   letter-spacing: 0.04em;
-}
 
+  text-shadow: 0 1px 0 #ffffff;
+}
 
 /* =====================================================
    問題仕様
@@ -167,16 +216,69 @@
 #levelButtons .level-spec {
   flex: 1;
 
-  color: #17385e;
+  color: #173b70;
 
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 800;
 
   text-align: right;
-
   white-space: nowrap;
 }
 
+/* =====================================================
+   ホームへ戻る
+===================================================== */
+
+.flash-level-home-button {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  margin: 32px auto 0;
+  padding: 14px 34px;
+
+  border: 3px solid #e5ad31;
+  border-radius: 32px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fffef8 0%,
+      #fff8e7 40%,
+      #dceaff 100%
+    );
+
+  color: #123d80;
+
+  font-size: 18px;
+  font-weight: 900;
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.95),
+    0 3px 0 #a86d0b,
+    0 7px 15px rgba(0,17,61,0.3);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.flash-level-home-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+
+  box-shadow:
+    0 3px 0 #a86d0b,
+    0 10px 20px rgba(0,17,61,0.35);
+}
+
+.flash-level-home-button:active {
+  transform: translateY(2px);
+}
 
 /* =====================================================
    スマートフォン
@@ -185,42 +287,50 @@
 @media (max-width: 700px) {
 
   #levelSelect {
-    padding: 35px 15px 50px;
+    padding: 0 15px 50px;
   }
 
-  #levelSelect h2 {
-    margin-bottom: 25px;
-
-    font-size: 27px;
+  #levelSelect::after {
+    width: 100%;
+    height: clamp(150px, 38vw, 240px);
   }
 
   #levelButtons {
     width: 100%;
 
-    grid-template-columns: 1fr;
+    margin-top: clamp(175px, 36vw, 245px);
 
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 
   #levelButtons button {
-    min-height: 70px;
+    min-height: 72px;
 
     padding: 13px 18px;
 
-    border-radius: 12px;
+    border-radius: 16px;
+  }
+
+  #levelButtons button::before {
+    border-radius: 11px;
   }
 
   #levelButtons .level-name {
     min-width: 75px;
-
-    font-size: 22px;
+    font-size: 25px;
   }
 
   #levelButtons .level-spec {
     font-size: 17px;
   }
-}
 
+  .flash-level-home-button {
+    margin-top: 26px;
+    padding: 12px 30px;
+    font-size: 16px;
+  }
+}
 
 /* =====================================================
    小さいスマートフォン
@@ -233,52 +343,21 @@
     padding-right: 10px;
   }
 
+  #levelButtons {
+    gap: 12px;
+  }
+
   #levelButtons button {
     padding: 11px 14px;
-
     gap: 10px;
   }
 
   #levelButtons .level-name {
     min-width: 65px;
-
-    font-size: 20px;
+    font-size: 22px;
   }
 
   #levelButtons .level-spec {
     font-size: 15px;
   }
-}
-
-
-/* =========================================================
-   フラッシュ暗算：ホームへ戻る
-========================================================= */
-
-.flash-level-home-button {
-  display: block;
-  margin: 28px auto 0;
-  padding: 12px 30px;
-  border: 2px solid #1683e6;
-  border-radius: 28px;
-  background: #ffffff;
-  color: #0758a8;
-  font-size: 16px;
-  font-weight: 800;
-  box-shadow: 0 3px 10px rgba(29, 76, 112, 0.06);
-  cursor: pointer;
-  transition:
-    background 0.18s ease,
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.flash-level-home-button:hover {
-  background: #eef8ff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(29, 76, 112, 0.10);
-}
-
-.flash-level-home-button:active {
-  transform: scale(0.98);
 }
