@@ -357,3 +357,7 @@
     font-size: 15px;
   }
 }
+
+#levelSelect::after {
+  height: 40px !important;
+}
