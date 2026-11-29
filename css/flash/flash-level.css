@@ -83,16 +83,19 @@
 ===================================================== */
 
 #levelButtons {
-  position: relative;
-  z-index: 11;
+  position: fixed;
+  z-index: 5;
+
+  top: clamp(320px, 35vw, 440px);
+  bottom: 0;
+
+  left: 50%;
+  transform: translateX(-50%);
 
   width: min(1000px, 94%);
 
-  height: calc(100vh - clamp(350px, 38vw, 480px));
   overflow-y: auto;
   overflow-x: hidden;
-
-  margin: clamp(350px, 38vw, 480px) auto 0;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(280px, 1fr));
@@ -104,9 +107,6 @@
   padding-bottom: 25px;
 
   -webkit-overflow-scrolling: touch;
-
-  /* スクロール領域の上端で内容を切り取る */
-  contain: paint;
 }
 
 /* =====================================================
