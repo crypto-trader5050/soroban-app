@@ -53,7 +53,7 @@
   content: "";
 
   position: absolute;
-  top: 0;
+  top: -35px;
   left: 50%;
 
   transform: translateX(-50%);
@@ -89,7 +89,7 @@
 
   width: min(1000px, 94%);
 
-  margin: clamp(230px, 27vw, 350px) auto 0;
+  margin: clamp(300px, 34vw, 430px) auto 0;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(280px, 1fr));
@@ -291,6 +291,7 @@
   }
 
   #levelSelect::after {
+    top: -15px;
     width: 100%;
     height: clamp(150px, 38vw, 240px);
   }
@@ -298,7 +299,7 @@
   #levelButtons {
     width: 100%;
 
-    margin-top: clamp(175px, 36vw, 245px);
+    margin-top: clamp(220px, 45vw, 300px);
 
     grid-template-columns: 1fr;
     gap: 15px;
