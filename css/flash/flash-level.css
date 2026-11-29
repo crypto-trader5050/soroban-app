@@ -45,23 +45,22 @@
 }
 
 /* =====================================================
-   透明タイトル画像
+   タイトル画像：画面上部に固定
    王冠・月桂冠・タイトル文字
 ===================================================== */
 
 #levelSelect::after {
   content: "";
+  position: fixed;
 
-  position: absolute;
-  top: -300px;
+  top: 0;
   left: 50%;
-
   transform: translateX(-50%);
 
   width: min(100%, 1250px);
   height: clamp(220px, 27vw, 350px);
 
-  z-index: 0;
+  z-index: 10;
   pointer-events: none;
 
   background-image: url("../../assets/images/level-select-title-transparent.png");
@@ -291,7 +290,7 @@
   }
 
   #levelSelect::after {
-    top: -200px;
+    top: 0;
     width: 100%;
     height: clamp(150px, 38vw, 240px);
   }
