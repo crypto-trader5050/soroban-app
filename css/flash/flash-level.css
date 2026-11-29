@@ -88,12 +88,22 @@
 
   width: min(1000px, 94%);
 
+  height: calc(100vh - clamp(350px, 38vw, 480px));
+  overflow-y: auto;
+  overflow-x: hidden;
+
   margin: clamp(350px, 38vw, 480px) auto 0;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(280px, 1fr));
+  align-content: start;
 
   gap: 20px;
+
+  box-sizing: border-box;
+  padding-bottom: 25px;
+
+  -webkit-overflow-scrolling: touch;
 }
 
 /* =====================================================
@@ -298,10 +308,18 @@
   #levelButtons {
     width: 100%;
 
+    height: calc(100vh - clamp(280px, 55vw, 360px));
+    overflow-y: auto;
+    overflow-x: hidden;
+
     margin-top: clamp(280px, 55vw, 360px);
 
     grid-template-columns: 1fr;
+    align-content: start;
     gap: 15px;
+
+    padding-bottom: 20px;
+    box-sizing: border-box;
   }
 
   #levelButtons button {
