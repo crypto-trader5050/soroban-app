@@ -315,7 +315,7 @@
   }
 
   #levelScrollArea {
-    top: clamp(220px, 45vw, 300px);
+    top: clamp(170px, 38vw, 240px);
   }
 
   #levelButtons {
