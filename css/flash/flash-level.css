@@ -279,17 +279,17 @@
    スマートフォン横向き
 ===================================================== */
 
-@media (max-width: 900px) and (orientation: landscape) {
+@media (orientation: landscape) and (max-height: 600px) {
 
   /* タイトルを小さくする */
   #levelSelect::after {
-    height: 80px;
+    height: 100px !important;
     width: 100%;
   }
 
   /* 選択エリアをタイトル直下に配置 */
   #levelScrollArea {
-    top: 85px;
+    top: 105px !important;
   }
 
   /* ボタンを2列表示 */
@@ -299,7 +299,6 @@
     gap: 10px;
   }
 
-  /* ボタン */
   #levelButtons button {
     min-height: 55px;
     padding: 7px 12px;
@@ -320,13 +319,13 @@
     font-size: 14px;
   }
 
-  /* ホームボタン */
   .flash-level-home-button {
     margin-top: 16px;
     padding: 9px 24px;
     font-size: 15px;
   }
 }
+
 
 /* =====================================================
    小さいスマートフォン
@@ -356,8 +355,4 @@
   #levelButtons .level-spec {
     font-size: 15px;
   }
-}
-
-#levelSelect::after {
-  height: 40px !important;
 }
