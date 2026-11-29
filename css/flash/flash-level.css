@@ -86,7 +86,7 @@
   position: fixed;
   z-index: 5;
 
-  top: clamp(320px, 35vw, 440px);
+  top: clamp(290px, 32vw, 400px);
   bottom: 0;
 
   left: 50%;
@@ -243,6 +243,7 @@
 
 .flash-level-home-button {
   position: relative;
+  clear: both;
   z-index: 1;
 
   display: block;
