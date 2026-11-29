@@ -82,31 +82,37 @@
    レベルボタンエリア
 ===================================================== */
 
-#levelButtons {
+#levelScrollArea {
   position: fixed;
   z-index: 5;
 
   top: clamp(290px, 32vw, 400px);
   bottom: 0;
 
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: min(1000px, 94%);
+  left: 0;
+  width: 100%;
 
   overflow-y: auto;
   overflow-x: hidden;
+
+  box-sizing: border-box;
+  padding-bottom: 35px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+#levelButtons {
+  position: relative;
+  z-index: 1;
+
+  width: min(1000px, 94%);
+  margin: 0 auto;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(280px, 1fr));
   align-content: start;
 
   gap: 20px;
-
-  box-sizing: border-box;
-  padding-bottom: 25px;
-
-  -webkit-overflow-scrolling: touch;
 }
 
 /* =====================================================
@@ -243,7 +249,6 @@
 
 .flash-level-home-button {
   position: relative;
-  clear: both;
   z-index: 1;
 
   display: block;
@@ -309,14 +314,14 @@
     height: clamp(150px, 38vw, 240px);
   }
 
+  #levelScrollArea {
+    top: clamp(220px, 45vw, 300px);
+  }
+
   #levelButtons {
     width: 100%;
 
-    height: calc(100vh - clamp(280px, 55vw, 360px));
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    margin-top: clamp(280px, 55vw, 360px);
+    margin: 0 auto;
 
     grid-template-columns: 1fr;
     align-content: start;
