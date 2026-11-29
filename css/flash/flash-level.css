@@ -274,26 +274,32 @@
   }
 }
 
+
 /* =====================================================
    スマートフォン横向き
 ===================================================== */
 
 @media (max-width: 900px) and (orientation: landscape) {
 
+  /* タイトルを小さくする */
   #levelSelect::after {
-    height: 115px;
+    height: 80px;
+    width: 100%;
   }
 
+  /* 選択エリアをタイトル直下に配置 */
   #levelScrollArea {
-    top: 120px;
+    top: 85px;
   }
 
+  /* ボタンを2列表示 */
   #levelButtons {
     width: 94%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
+  /* ボタン */
   #levelButtons button {
     min-height: 55px;
     padding: 7px 12px;
@@ -314,6 +320,7 @@
     font-size: 14px;
   }
 
+  /* ホームボタン */
   .flash-level-home-button {
     margin-top: 16px;
     padding: 9px 24px;
