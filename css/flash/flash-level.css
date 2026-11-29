@@ -84,7 +84,7 @@
 
 #levelButtons {
   position: relative;
-  z-index: 1;
+  z-index: 11;
 
   width: min(1000px, 94%);
 
@@ -104,6 +104,9 @@
   padding-bottom: 25px;
 
   -webkit-overflow-scrolling: touch;
+
+  /* スクロール領域の上端で内容を切り取る */
+  contain: paint;
 }
 
 /* =====================================================
