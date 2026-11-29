@@ -8,14 +8,15 @@
   box-sizing: border-box;
 
   margin: 0;
-  padding: 50px 20px 70px;
+  padding: 0 20px 70px;
 
   text-align: center;
   color: #ffffff;
 
+  background-color: #034a9b;
   background-image: url("../../assets/images/level-select-bg.png");
-  background-size: cover;
-  background-position: center center;
+  background-size: 100% auto;
+  background-position: center top;
   background-repeat: no-repeat;
 
   position: relative;
