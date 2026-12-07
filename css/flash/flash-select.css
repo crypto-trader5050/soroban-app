@@ -269,301 +269,256 @@
 
 
 /* =========================================================
-   種目カード
-   HOMEのメインカードと同じデザイン
+   FLASH-SELECT 3種目カード
+   HOMEのメインカードとデザイン統一
 ========================================================= */
 
 .flash-menu-card {
   position: relative;
-
+  isolation: isolate;
+  overflow: hidden;
   min-height: 365px;
-
   display: flex;
-
   flex-direction: column;
-
-  align-items: center;
-
-  padding: 20px 34px 16px;
-
+  padding: 24px 30px 20px;
   box-sizing: border-box;
-
-  background: rgba(255, 255, 255, 0.97);
-
-  border: 2px solid;
-
-  border-radius: 19px;
-
+  border: 3px solid;
+  border-radius: 26px;
   box-shadow:
-    0 4px 12px rgba(29, 76, 112, 0.06);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    0 12px 28px rgba(32, 83, 126, 0.10),
+    0 3px 8px rgba(32, 83, 126, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.flash-menu-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 210px;
+  height: 210px;
+  top: -105px;
+  right: -75px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
+.flash-menu-card > * {
+  position: relative;
+  z-index: 1;
+}
 
 .flash-menu-card:hover {
-  transform: translateY(-3px);
-
+  transform: translateY(-7px);
   box-shadow:
-    0 9px 20px rgba(29, 76, 112, 0.12);
+    0 20px 38px rgba(32, 83, 126, 0.16),
+    0 6px 12px rgba(32, 83, 126, 0.08);
 }
 
 
 /* =========================================================
-   みとり算カード
-========================================================= */
-
-.mitori-menu-card {
-  border-color: #ff8a00;
-}
-
-
-/* =========================================================
-   かけ算カード
+   カードごとの背景色・枠線カラー
 ========================================================= */
 
 .kake-menu-card {
-  border-color: #1683e6;
+  background: linear-gradient(145deg, #f2f9ff 0%, #deefff 52%, #cfe7ff 100%);
+  border-color: #78b9ef;
 }
 
-
-/* =========================================================
-   わり算カード
-========================================================= */
-
 .wari-menu-card {
-  border-color: #17a86b;
+  background: linear-gradient(145deg, #f1fcf6 0%, #ddf5e8 52%, #cceedd 100%);
+  border-color: #79c99c;
+}
+
+.mitori-menu-card {
+  background: linear-gradient(145deg, #fffaf2 0%, #fff0dc 52%, #ffe4c3 100%);
+  border-color: #efb36f;
 }
 
 
 /* =========================================================
    種目アイコン
+   HOMEのカードアイコンと統一
 ========================================================= */
 
 .flash-menu-icon {
-  width: 86px;
-  height: 86px;
-
+  width: 82px;
+  height: 82px;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  margin-bottom: 20px;
-
-  border-radius: 24px;
-
-  font-size: 42px;
-
-  font-weight: 900;
-
+  margin: 0 auto 13px;
+  border-radius: 25px;
+  color: #fff;
+  font-size: 39px;
   line-height: 1;
-
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    0 8px 16px rgba(28, 73, 112, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35);
+  transform: rotate(-3deg);
 }
-
-
-/* =========================================================
-   みとり算
-========================================================= */
-
-.mitori-menu-card .flash-menu-icon {
-  background:
-    linear-gradient(
-      145deg,
-      #fff5df 0%,
-      #ffe5b5 100%
-    );
-
-  color: #efa13a;
-}
-
-
-/* =========================================================
-   かけ算
-========================================================= */
 
 .kake-menu-card .flash-menu-icon {
-  background:
-    linear-gradient(
-      145deg,
-      #eaf8ff 0%,
-      #d8f0ff 100%
-    );
-
-  color: #2998d5;
+  background: linear-gradient(145deg, #43a5f5, #0867c5);
 }
-
-
-/* =========================================================
-   わり算
-========================================================= */
 
 .wari-menu-card .flash-menu-icon {
-  background:
-    linear-gradient(
-      145deg,
-      #effaf1 0%,
-      #ddf3e2 100%
-    );
+  background: linear-gradient(145deg, #42c98c, #07834e);
+}
 
-  color: #58a96a;
+.mitori-menu-card .flash-menu-icon {
+  background: linear-gradient(145deg, #ffb34f, #e87913);
 }
 
 
 /* =========================================================
-   種目タイトル
+   カード見出し
+   HOMEの.main-card h2と統一
 ========================================================= */
 
 .flash-menu-card h2 {
-  margin: 0 0 10px;
-
-  color: #173f67;
-
-  font-size: 26px;
-
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 27px;
   font-weight: 900;
-
   line-height: 1.35;
+  letter-spacing: 0.3px;
 }
 
+.kake-menu-card h2 {
+  color: #0758a8;
+}
+
+.wari-menu-card h2 {
+  color: #08764a;
+}
+
+.mitori-menu-card h2 {
+  color: #c7670b;
+}
 
 /* =========================================================
-   種目説明
+   カード説明文
+   HOMEの.card-leadと統一
 ========================================================= */
 
 .flash-menu-card p {
-  margin: 0 0 28px;
-
-  color: #698092;
-
-  font-size: 15px;
-
-  font-weight: 600;
-
+  min-height: 52px;
+  margin: 0 0 9px;
+  text-align: center;
+  color: #263d54;
+  font-size: 14px;
+  font-weight: 650;
   line-height: 1.7;
+}
+
+.flash-menu-card p::after {
+  content: "";
+  display: block;
+  width: 72%;
+  margin: 12px auto 0;
+  border-bottom: 2px solid;
+  opacity: 0.38;
+}
+
+.kake-menu-card p::after {
+  border-color: #1683e6;
+}
+
+.wari-menu-card p::after {
+  border-color: #17a86b;
+}
+
+.mitori-menu-card p::after {
+  border-color: #e9821b;
 }
 
 
 /* =========================================================
    はじめるボタン
+   HOMEの.main-card-buttonと統一
 ========================================================= */
 
 .flash-menu-card button {
   width: 100%;
-
-  min-height: 52px;
-
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
+  justify-content: center;
+  position: relative;
   margin: auto 0 0;
-
-  padding: 12px 18px;
-
-  box-sizing: border-box;
-
-  color: #ffffff;
-
-  border: none;
-
-  border-radius: 14px;
-
-  font-size: 16px;
-
-  font-weight: 800;
-
+  padding: 13px 42px 13px 20px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
   cursor: pointer;
-
   box-shadow:
-    0 4px 10px rgba(41, 76, 105, 0.12);
-
+    0 6px 12px rgba(22, 73, 119, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    opacity 0.15s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
-
-
-/* =========================================================
-   みとり算ボタン
-========================================================= */
-
-.mitori-menu-card button {
-  background:
-    linear-gradient(
-      180deg,
-      #f5ad4c 0%,
-      #efa13a 100%
-    );
-}
-
-
-/* =========================================================
-   かけ算ボタン
-========================================================= */
 
 .kake-menu-card button {
-  background:
-    linear-gradient(
-      180deg,
-      #3da8df 0%,
-      #2998d5 100%
-    );
+  background: linear-gradient(110deg, #1688e9, #075bb5);
 }
-
-
-/* =========================================================
-   わり算ボタン
-========================================================= */
 
 .wari-menu-card button {
-  background:
-    linear-gradient(
-      180deg,
-      #69b978 0%,
-      #58a96a 100%
-    );
+  background: linear-gradient(110deg, #20b979, #07814e);
 }
 
-
-/* =========================================================
-   ボタン ホバー
-========================================================= */
+.mitori-menu-card button {
+  background: linear-gradient(110deg, #ff9d32, #e8750b);
+}
 
 .flash-menu-card button:hover {
-  opacity: 1;
-
-  transform: translateY(-2px);
-
+  filter: brightness(1.08);
+  transform: translateY(-3px);
   box-shadow:
-    0 7px 15px rgba(41, 76, 105, 0.18);
+    0 10px 18px rgba(22, 73, 119, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
-
-
-/* =========================================================
-   ボタン クリック
-========================================================= */
 
 .flash-menu-card button:active {
-  transform: translateY(1px) scale(0.98);
+  transform: translateY(1px);
+  box-shadow: 0 3px 6px rgba(22, 73, 119, 0.18);
+}
 
-  box-shadow:
-    0 3px 7px rgba(41, 76, 105, 0.12);
+.flash-menu-card button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.flash-menu-card button .arrow {
+  position: absolute;
+  right: 22px;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.flash-menu-card button:hover .arrow {
+  transform: translateX(4px);
 }
 
 
 /* =========================================================
-   矢印
+   ボタン右矢印
+   HOMEの.arrowと統一
 ========================================================= */
 
 .flash-menu-card button .arrow {
-  font-size: 28px;
+  position: absolute;
 
-  font-weight: 400;
+  right: 22px;
+
+  font-size: 36px;
 
   line-height: 0.8;
 }
