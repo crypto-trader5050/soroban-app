@@ -213,258 +213,192 @@
 
 
 /* =========================================================
-   個別カード
+   問題種類カード：HOME画面デザインに統一
 ========================================================= */
 
 .problem-type-card {
   position: relative;
-
   min-width: 0;
-
-  background: rgba(255, 255, 255, 0.97);
-
-  border: 2px solid #d5dde4;
-
-  border-radius: 19px;
-
   overflow: hidden;
-
+  border: 3px solid;
+  border-radius: 26px;
   box-shadow:
-    0 4px 12px rgba(29, 76, 112, 0.06);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    0 12px 28px rgba(32, 83, 126, 0.10),
+    0 3px 8px rgba(32, 83, 126, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* 光沢の装飾 */
+.problem-type-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 210px;
+  height: 210px;
+  top: -105px;
+  right: -75px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
+.problem-type-card > * {
+  position: relative;
+  z-index: 1;
+}
 
 .problem-type-card:hover {
-  transform: translateY(-4px);
-
+  transform: translateY(-7px);
   box-shadow:
-    0 9px 20px rgba(29, 76, 112, 0.13);
+    0 20px 38px rgba(32, 83, 126, 0.16),
+    0 6px 12px rgba(32, 83, 126, 0.08);
 }
 
-
-/* =========================================================
-   カードボタン
-========================================================= */
-
+/* カードボタン */
 .problem-type-card-button {
   width: 100%;
-
   min-height: 190px;
-
   padding: 22px 22px 20px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-
   border: none;
-
   background: transparent;
-
   color: inherit;
-
   text-align: center;
-
   cursor: pointer;
 }
 
-
-/* =========================================================
-   アイコン
-========================================================= */
-
+/* アイコン */
 .problem-type-icon {
-  width: 72px;
-  height: 72px;
-
-  flex: 0 0 72px;
-
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  margin: 0 auto 12px;
-
-  border-radius: 50%;
-
-  background: #17a86b;
-
+  margin: 0 auto 13px;
+  border-radius: 25px;
   color: #ffffff;
-
-  font-size: 34px;
-
+  font-size: 39px;
   font-weight: 900;
-
   line-height: 1;
-
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.08);
+    0 8px 16px rgba(28, 73, 112, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35);
+  transform: rotate(-3deg);
 }
 
-
-/* =========================================================
-   カード文字
-========================================================= */
-
+/* カード文字 */
 .problem-type-text {
   width: 100%;
-
   flex: 1;
-
   min-width: 0;
 }
 
-
 .problem-type-text h2 {
-  margin: 0 0 6px;
-
-  color: #087d4d;
-
+  margin: 0 0 8px;
   font-size: 22px;
-
   font-weight: 900;
-
   line-height: 1.35;
+  letter-spacing: 0.3px;
 }
-
 
 .problem-type-text p {
   margin: 0;
-
-  color: #24384c;
-
+  color: #263d54;
   font-size: 13px;
-
-  font-weight: 600;
-
-  line-height: 1.55;
+  font-weight: 650;
+  line-height: 1.7;
 }
 
-
-/* =========================================================
-   矢印
-========================================================= */
-
+/* 矢印 */
 .problem-type-arrow {
   flex: 0 0 auto;
-
   margin-top: 10px;
-
   font-size: 30px;
-
   font-weight: 300;
-
   line-height: 1;
-
-  color: #8ba0b2;
-
   transition:
-    transform 0.18s ease,
-    color 0.18s ease;
+    transform 0.2s ease,
+    color 0.2s ease;
 }
-
 
 .problem-type-card:hover .problem-type-arrow {
   transform: translateY(3px);
-
-  color: #087d4d;
 }
-
 
 /* =========================================================
-   6色
-   TOP画面の色をベースにした統一カラーパレット
-
-   1 = 青
-   2 = 緑
-   3 = オレンジ
-   4 = 紫
-   5 = ピンク
-   6 = 水色
+   3色を繰り返す：青・緑・オレンジ
 ========================================================= */
 
-
-/* ---------------------------------------------------------
-   1枚目：ブルー
---------------------------------------------------------- */
-
-.problem-type-card:nth-child(1) {
-  border-color: #1683e6;
+/* 青：1枚目・4枚目 */
+.problem-type-card:nth-child(3n+1) {
+  background: linear-gradient(145deg, #f2f9ff 0%, #deefff 52%, #cfe7ff 100%);
+  border-color: #78b9ef;
 }
 
-.problem-type-card:nth-child(1) .problem-type-icon {
-  background: #1683e6;
+.problem-type-card:nth-child(3n+1) .problem-type-icon {
+  background: linear-gradient(145deg, #43a5f5, #0867c5);
 }
 
-.problem-type-card:nth-child(1) .problem-type-text h2 {
+.problem-type-card:nth-child(3n+1) .problem-type-text h2 {
   color: #0758a8;
 }
 
-.problem-type-card:nth-child(1) .problem-type-arrow {
+.problem-type-card:nth-child(3n+1) .problem-type-arrow {
   color: #1683e6;
 }
 
-
-/* ---------------------------------------------------------
-   2枚目：グリーン
---------------------------------------------------------- */
-
-.problem-type-card:nth-child(2) {
-  border-color: #17a86b;
+/* 緑：2枚目・5枚目 */
+.problem-type-card:nth-child(3n+2) {
+  background: linear-gradient(145deg, #f1fcf6 0%, #ddf5e8 52%, #cceedd 100%);
+  border-color: #79c99c;
 }
 
-.problem-type-card:nth-child(2) .problem-type-icon {
-  background: #17a86b;
+.problem-type-card:nth-child(3n+2) .problem-type-icon {
+  background: linear-gradient(145deg, #42c98c, #07834e);
 }
 
-.problem-type-card:nth-child(2) .problem-type-text h2 {
-  color: #087d4d;
+.problem-type-card:nth-child(3n+2) .problem-type-text h2 {
+  color: #08764a;
 }
 
-.problem-type-card:nth-child(2) .problem-type-arrow {
+.problem-type-card:nth-child(3n+2) .problem-type-arrow {
   color: #17a86b;
 }
 
-
-/* ---------------------------------------------------------
-   3枚目：オレンジ
---------------------------------------------------------- */
-
-.problem-type-card:nth-child(3) {
-  border-color: #ff8a00;
+/* オレンジ：3枚目・6枚目 */
+.problem-type-card:nth-child(3n+3) {
+  background: linear-gradient(145deg, #fffaf2 0%, #fff0dc 52%, #ffe4c3 100%);
+  border-color: #efb36f;
 }
 
-.problem-type-card:nth-child(3) .problem-type-icon {
-  background: #ff8a00;
+.problem-type-card:nth-child(3n+3) .problem-type-icon {
+  background: linear-gradient(145deg, #ffb34f, #e87913);
 }
 
-.problem-type-card:nth-child(3) .problem-type-text h2 {
-  color: #ef7100;
+.problem-type-card:nth-child(3n+3) .problem-type-text h2 {
+  color: #c7670b;
 }
 
-.problem-type-card:nth-child(3) .problem-type-arrow {
-  color: #ff8a00;
+.problem-type-card:nth-child(3n+3) .problem-type-arrow {
+  color: #e9821b;
 }
 
-/* =========================================================
-   ホバー時の矢印
-========================================================= */
-
-.problem-type-card:nth-child(1):hover .problem-type-arrow {
+/* ホバー時の矢印 */
+.problem-type-card:nth-child(3n+1):hover .problem-type-arrow {
   color: #0758a8;
 }
 
-.problem-type-card:nth-child(2):hover .problem-type-arrow {
-  color: #087d4d;
+.problem-type-card:nth-child(3n+2):hover .problem-type-arrow {
+  color: #08764a;
 }
 
-.problem-type-card:nth-child(3):hover .problem-type-arrow {
-  color: #ef7100;
+.problem-type-card:nth-child(3n+3):hover .problem-type-arrow {
+  color: #c7670b;
 }
 
 /* =========================================================
