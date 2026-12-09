@@ -103,11 +103,8 @@ function startDivision() {
   // 回答欄・キーパッドを隠す
   document.getElementById("answerArea").style.display = "none";
 
-  // 解答するボタンを表示
-  const solveBtn =
-    document.getElementById("solveBtn");
-
-  solveBtn.style.display = "inline-block";
+  // 解答するボタンは使用しない
+  document.getElementById("solveBtn").style.display = "none";
 
   // 問題番号
   document.getElementById("questionInfo").style.display = "block";
@@ -136,8 +133,8 @@ function startDivision() {
     answerProgressBar.style.width = "0%";
   }
 
-  // 入力欄をクリア
-  document.getElementById("answerInput").value = "";
+  // 制限時間スタート
+  startDivisionDisplayTimer();
 }
 
 
@@ -382,4 +379,79 @@ function checkAnswerDivision() {
       }
     }, 3000);
   }
+}
+
+// =====================
+// わり暗算：問題表示の制限時間
+// =====================
+
+function startDivisionDisplayTimer() {
+
+  const display = document.getElementById("display");
+  const progress = document.getElementById("displayTimeProgress");
+  const bar = document.getElementById("displayTimeProgressBar");
+
+  const solveBtn = document.getElementById("solveBtn");
+
+  const DISPLAY_TIME = 3000;
+
+  // 前のタイマーが残っていれば停止
+  if (state.displayTimer) {
+    clearTimeout(state.displayTimer);
+    state.displayTimer = null;
+  }
+
+  // 問題表示中の画面設定
+  solveBtn.style.display = "none";
+  progress.style.display = "block";
+
+  bar.style.transition = "none";
+  bar.style.width = "100%";
+
+  // ブラウザに表示を反映させてからカウントダウン開始
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+
+      bar.style.transition = `width ${DISPLAY_TIME}ms linear`;
+      bar.style.width = "0%";
+
+    });
+  });
+
+  // 3秒後に解答画面へ
+  state.displayTimer = setTimeout(() => {
+
+    if (state.isFinished) return;
+
+    // 問題を消す
+    display.textContent = "";
+
+    // バーを隠す
+    progress.style.display = "none";
+
+    bar.style.transition = "none";
+    bar.style.width = "100%";
+
+    // 解答画面へ切り替え
+    solveBtn.style.display = "none";
+    document.getElementById("answerArea").style.display = "block";
+
+    document.getElementById("homeBtn").style.display = "none";
+    document.getElementById("questionInfo").style.display = "none";
+    document.getElementById("questionTitle").style.display = "none";
+    document.getElementById("levelInfo").style.display = "none";
+
+    document.getElementById("answerInput").value = "";
+    document.getElementById("answerInput").focus();
+
+    state.displayTimer = null;
+
+  }, DISPLAY_TIME);
+
+  // ホームに戻ったときにも停止できるよう登録
+  if (!Array.isArray(state.timers)) {
+    state.timers = [];
+  }
+
+  state.timers.push(state.displayTimer);
 }
