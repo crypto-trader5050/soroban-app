@@ -1138,15 +1138,15 @@ function speakYomiSequence(
     const speedSettings = {
 
       1: {
-        rate: 0.75
+        rate: 0.50
       },
 
       2: {
-        rate: 0.95
+        rate: 0.75
       },
 
       3: {
-        rate: 1.15
+        rate: 1.00
       },
 
       4: {
@@ -1285,11 +1285,11 @@ function speakAnzanSequence(
     const speedSettings = {
 
       1: {
-        rate: 0.90
+        rate: 0.70
       },
 
       2: {
-        rate: 1.10
+        rate: 1.00
       },
 
       3: {
