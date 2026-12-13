@@ -7,10 +7,13 @@
 
 
 /* =========================================================
-   全体
+   全体背景：水・波紋・水泡
 ========================================================= */
 
 #readSelect {
+  position: relative;
+  isolation: isolate;
+
   min-height: 100vh;
   box-sizing: border-box;
   padding: 40px 20px 50px;
@@ -19,35 +22,106 @@
   font-family: "M PLUS Rounded 1c", sans-serif;
 
   background:
-    radial-gradient(circle at 8% 12%,
-      rgba(255, 255, 255, 0.95) 0,
-      rgba(255, 255, 255, 0) 28%),
-    radial-gradient(circle at 92% 78%,
-      rgba(120, 207, 247, 0.20) 0,
-      rgba(255, 255, 255, 0) 32%),
     linear-gradient(
-      135deg,
-      #dff5ff 0%,
-      #f5fcff 48%,
-      #ffffff 100%
+      160deg,
+      #e8f8ff 0%,
+      #d5f0ff 35%,
+      #f4fbff 70%,
+      #d9f2ff 100%
     );
 }
 
-#readSelect *,
-#readSelect *::before,
-#readSelect *::after {
-  box-sizing: border-box;
+/* 水泡と光の反射 */
+#readSelect::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle at 8% 15%,
+      rgba(255,255,255,0.85) 0 7px,
+      rgba(255,255,255,0.25) 8px 15px,
+      transparent 16px),
+
+    radial-gradient(circle at 18% 38%,
+      rgba(255,255,255,0.65) 0 4px,
+      transparent 12px),
+
+    radial-gradient(circle at 88% 18%,
+      rgba(255,255,255,0.8) 0 10px,
+      rgba(255,255,255,0.2) 11px 20px,
+      transparent 21px),
+
+    radial-gradient(circle at 78% 55%,
+      rgba(255,255,255,0.65) 0 5px,
+      transparent 14px),
+
+    radial-gradient(circle at 12% 78%,
+      rgba(255,255,255,0.55) 0 6px,
+      transparent 17px),
+
+    radial-gradient(circle at 94% 82%,
+      rgba(255,255,255,0.7) 0 8px,
+      transparent 19px),
+
+    radial-gradient(ellipse at 50% 0%,
+      rgba(255,255,255,0.65),
+      transparent 55%);
 }
 
+/* 下部の波紋 */
+#readSelect::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 260px;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 100%,
+      transparent 0 42%,
+      rgba(255,255,255,0.35) 43% 45%,
+      transparent 46%
+    ),
+
+    radial-gradient(
+      ellipse at 75% 110%,
+      transparent 0 48%,
+      rgba(255,255,255,0.4) 49% 51%,
+      transparent 52%
+    ),
+
+    linear-gradient(
+      180deg,
+      transparent,
+      rgba(255,255,255,0.25)
+    );
+}
 
 /* =========================================================
    内側
 ========================================================= */
 
 .read-select-inner {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
+}
+
+/* ボックスサイズ統一 */
+#readSelect *,
+#readSelect *::before,
+#readSelect *::after {
+  box-sizing: border-box;
 }
 
 
@@ -135,15 +209,15 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
+
 .read-setting-section h2 {
   margin: 0 0 16px;
-  padding-left: 13px;
+  padding-left: 0;
+  border-left: none;
 
   font-size: 20px;
   font-weight: 900;
-
   color: #0757a3;
-  border-left: 5px solid #ff982e;
 }
 
 
