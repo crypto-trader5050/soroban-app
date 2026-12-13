@@ -169,53 +169,41 @@
 
 .read-select-header {
   text-align: center;
-  margin-bottom: 35px;
-  padding: 28px 20px 25px;
 
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 26px;
+  margin: 0 auto 35px;
+  padding: 28px 20px;
 
-  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid #efb36f;
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fffaf2 0%,
+      #fff0dc 55%,
+      #ffe4c3 100%
+    );
 
   box-shadow:
-    0 10px 28px rgba(32, 83, 126, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 8px 22px rgba(180, 105, 35, 0.13);
 }
 
 .read-select-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 76px;
-  height: 76px;
-  margin-bottom: 15px;
-
-  border-radius: 23px;
-
-  background: linear-gradient(
-    145deg,
-    #ffb34f,
-    #e87913
-  );
-
-  color: #ffffff;
   font-size: 48px;
   line-height: 1;
 
-  box-shadow:
-    0 8px 16px rgba(232, 121, 19, 0.22),
-    inset 0 2px 3px rgba(255, 255, 255, 0.35);
+  margin-bottom: 12px;
 }
 
 .read-select-header h1 {
   margin: 0 0 12px;
 
   font-size: clamp(30px, 4vw, 46px);
-  font-weight: 900;
-  letter-spacing: 0.05em;
+  font-weight: 800;
 
-  color: #064b9d;
+  letter-spacing: 0.08em;
+
+  color: #a94f08;
 }
 
 .read-select-header p {
@@ -223,11 +211,9 @@
 
   font-size: 16px;
   line-height: 1.8;
-  font-weight: 700;
 
-  color: #527384;
+  color: #80552f;
 }
-
 
 /* =========================================================
    設定セクション
