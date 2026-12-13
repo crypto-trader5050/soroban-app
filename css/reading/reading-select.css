@@ -235,32 +235,20 @@
 
 .read-setting-section {
   margin-bottom: 28px;
-  padding: 22px 24px 24px;
-
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 22px;
-
-  background: rgba(255, 255, 255, 0.88);
-
-  box-shadow:
-    0 8px 22px rgba(32, 83, 126, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-
 .read-setting-section h2 {
-  margin: 0 0 16px;
-  padding-left: 0;
-  border-left: none;
+  margin: 0 0 14px;
 
   font-size: 20px;
   font-weight: 900;
+
   color: #0757a3;
 }
 
 
 /* =========================================================
-   選択カード
+   選択カード：共通デザイン
 ========================================================= */
 
 .read-choice-cards {
@@ -271,26 +259,27 @@
 
 .read-choice-card {
   position: relative;
+
   min-height: 68px;
   padding: 14px 18px;
 
-  border: 2px solid #d5e7f3;
-  border-radius: 17px;
+  border: 2px solid #efc18f;
+  border-radius: 16px;
 
   background: linear-gradient(
     145deg,
     #ffffff 0%,
-    #f4faff 100%
+    #fffaf4 100%
   );
 
-  color: #244866;
+  color: #315466;
   font-family: inherit;
 
   cursor: pointer;
 
   box-shadow:
-    0 4px 10px rgba(32, 83, 126, 0.05),
-    inset 0 1px 0 #ffffff;
+    0 4px 10px rgba(180, 112, 43, 0.07),
+    inset 0 1px 0 rgba(255,255,255,0.95);
 
   transition:
     transform 0.18s ease,
@@ -306,31 +295,31 @@
   pointer-events: none;
 }
 
+/* マウスを乗せたとき */
 .read-choice-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 
-  border-color: #78b9ef;
-
-  background: #f1f9ff;
+  border-color: #f3a64e;
 
   box-shadow:
-    0 9px 18px rgba(32, 83, 126, 0.12);
+    0 7px 16px rgba(210, 132, 49, 0.15);
 }
 
+/* 選択中 */
 .read-choice-card.selected {
-  border-color: #ef9a35;
+  border: 2px solid #ed8b28;
 
   background: linear-gradient(
     145deg,
-    #fffaf2 0%,
+    #fff9ef 0%,
     #ffe9cc 100%
   );
 
   color: #a94f08;
 
   box-shadow:
-    0 7px 17px rgba(232, 121, 19, 0.17),
-    inset 0 1px 0 #ffffff;
+    0 5px 15px rgba(226, 133, 35, 0.20),
+    inset 0 1px 0 rgba(255,255,255,0.9);
 }
 
 .read-choice-title {
@@ -338,17 +327,19 @@
 
   font-size: 18px;
   font-weight: 900;
+
   line-height: 1.4;
 }
 
 .read-choice-description {
   display: block;
+
   margin-top: 4px;
 
   font-size: 13px;
   font-weight: 500;
 
-  color: #668096;
+  color: #6c8795;
 }
 
 
@@ -382,7 +373,7 @@
   padding: 10px;
 
   font-size: 17px;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 
@@ -411,17 +402,13 @@
   margin-top: 16px;
   padding: 20px;
 
-  border: 1px solid #c9e3f3;
-  border-radius: 19px;
+  border: 2px solid #efc18f;
+  border-radius: 18px;
 
-  background: linear-gradient(
-    145deg,
-    #f5fbff 0%,
-    #eaf6ff 100%
-  );
+  background: rgba(255, 255, 255, 0.88);
 
   box-shadow:
-    inset 0 2px 5px rgba(32, 83, 126, 0.04);
+    0 5px 15px rgba(180, 112, 43, 0.07);
 }
 
 .digit-select-area h3 {
@@ -432,7 +419,7 @@
   font-size: 17px;
   font-weight: 900;
 
-  color: #0758a8;
+  color: #0757a3;
 }
 
 
@@ -442,27 +429,28 @@
 
 .digit-buttons {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(8, minmax(0, 1fr));
+
   gap: 9px;
 }
 
 .digit-buttons button {
   min-height: 52px;
 
-  border: 2px solid #d2e4f0;
+  border: 2px solid #efc18f;
   border-radius: 12px;
 
   background: #ffffff;
+
   color: #315466;
 
   font-family: inherit;
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 800;
 
   cursor: pointer;
-
-  box-shadow:
-    0 3px 7px rgba(32, 83, 126, 0.05);
 
   transition:
     transform 0.18s ease,
@@ -474,26 +462,25 @@
 .digit-buttons button:hover {
   transform: translateY(-2px);
 
-  border-color: #78b9ef;
-  background: #f1f9ff;
+  border-color: #f3a64e;
 
   box-shadow:
-    0 6px 12px rgba(32, 83, 126, 0.10);
+    0 5px 13px rgba(210, 132, 49, 0.13);
 }
 
 .digit-buttons button.selected {
-  border-color: #ef9a35;
+  border-color: #ed8b28;
 
   background: linear-gradient(
     145deg,
-    #fffaf2,
+    #fff9ef,
     #ffe9cc
   );
 
   color: #a94f08;
 
   box-shadow:
-    0 5px 12px rgba(232, 121, 19, 0.15);
+    0 4px 12px rgba(226, 133, 35, 0.18);
 }
 
 
@@ -503,39 +490,36 @@
 
 .digit-range {
   display: flex;
+
   align-items: center;
   justify-content: center;
+
   gap: 14px;
 }
 
 .digit-range select {
   min-width: 150px;
+
   padding: 13px 42px 13px 16px;
 
-  border: 2px solid #c9ddea;
-  border-radius: 13px;
+  border: 2px solid #efc18f;
+  border-radius: 12px;
 
   background: #ffffff;
-  color: #244866;
+
+  color: #315466;
 
   font-family: inherit;
   font-size: 17px;
   font-weight: 700;
 
   cursor: pointer;
-
-  box-shadow:
-    0 3px 8px rgba(32, 83, 126, 0.05);
-}
-
-.digit-range select:focus {
-  outline: 3px solid rgba(242, 154, 53, 0.2);
-  border-color: #f29a35;
 }
 
 .digit-range span {
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 800;
+
   color: #4d7485;
 }
 
@@ -547,23 +531,22 @@
 .read-summary {
   margin-top: 34px;
   margin-bottom: 22px;
-  padding: 22px 24px;
 
-  border: 2px solid #efbd83;
-  border-radius: 22px;
+  padding: 20px 24px;
+
+  border: 2px solid #efc18f;
+  border-radius: 18px;
 
   text-align: center;
 
   background: linear-gradient(
     145deg,
-    #fffaf2 0%,
-    #fff0dc 55%,
-    #ffe8ca 100%
+    #ffffff 0%,
+    #fff8ef 100%
   );
 
   box-shadow:
-    0 10px 24px rgba(32, 83, 126, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 7px 18px rgba(180, 112, 43, 0.09);
 }
 
 .read-summary h2 {
@@ -572,7 +555,7 @@
   font-size: 16px;
   font-weight: 800;
 
-  color: #b66a20;
+  color: #a96c32;
 }
 
 .read-summary p {
@@ -580,49 +563,53 @@
 
   font-size: clamp(17px, 2.5vw, 23px);
   font-weight: 900;
+
   line-height: 1.5;
 
-  color: #a94f08;
+  color: #175a78;
 }
 
 
 /* =========================================================
-   スタート
+   スタートボタン
 ========================================================= */
 
 .read-start-button {
   display: flex;
+
   align-items: center;
   justify-content: center;
+
   gap: 20px;
 
   width: 100%;
-  min-height: 76px;
+  min-height: 72px;
 
   margin: 0 auto 16px;
 
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 19px;
+  border: none;
+  border-radius: 18px;
 
   background: linear-gradient(
-    110deg,
-    #ffad43 0%,
-    #f28a1d 55%,
+    135deg,
+    #ffad4d 0%,
+    #f28a20 55%,
     #e8750b 100%
   );
 
   color: #ffffff;
 
   font-family: inherit;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 900;
-  letter-spacing: 0.06em;
+
+  letter-spacing: 0.08em;
 
   cursor: pointer;
 
   box-shadow:
-    0 9px 20px rgba(232, 121, 19, 0.25),
-    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    0 8px 20px rgba(226, 117, 11, 0.27),
+    inset 0 2px 2px rgba(255,255,255,0.3);
 
   transition:
     transform 0.18s ease,
@@ -633,8 +620,8 @@
   transform: translateY(-3px);
 
   box-shadow:
-    0 13px 25px rgba(232, 121, 19, 0.32),
-    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    0 12px 25px rgba(226, 117, 11, 0.34),
+    inset 0 2px 2px rgba(255,255,255,0.3);
 }
 
 .read-start-button:active {
@@ -661,11 +648,12 @@
   border-radius: 28px;
 
   background: #ffffff;
+
   color: #0758a8;
 
   font-family: inherit;
   font-size: 16px;
-  font-weight: 900;
+  font-weight: 800;
 
   box-shadow:
     0 3px 10px rgba(29, 76, 112, 0.06);
@@ -680,6 +668,7 @@
 
 .read-home-button:hover {
   background: #eef8ff;
+
   transform: translateY(-2px);
 
   box-shadow:
@@ -689,7 +678,6 @@
 .read-home-button:active {
   transform: scale(0.98);
 }
-
 
 /* =========================================================
    キーボード操作時のフォーカス表示
