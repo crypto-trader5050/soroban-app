@@ -1,6 +1,8 @@
+
 /* =========================================================
    読み上げ 設定画面
    reading-select.css
+   HOMEデザイン統一版
 ========================================================= */
 
 
@@ -11,24 +13,30 @@
 #readSelect {
   min-height: 100vh;
   box-sizing: border-box;
-
   padding: 40px 20px 50px;
 
+  color: #102f58;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+
   background:
-    radial-gradient(circle at 10% 15%,
-      rgba(255, 255, 255, 0.8) 0,
-      rgba(255, 255, 255, 0) 35%),
-    radial-gradient(circle at 90% 80%,
-      rgba(255, 255, 255, 0.7) 0,
-      rgba(255, 255, 255, 0) 35%),
+    radial-gradient(circle at 8% 12%,
+      rgba(255, 255, 255, 0.95) 0,
+      rgba(255, 255, 255, 0) 28%),
+    radial-gradient(circle at 92% 78%,
+      rgba(120, 207, 247, 0.20) 0,
+      rgba(255, 255, 255, 0) 32%),
     linear-gradient(
       135deg,
       #dff5ff 0%,
-      #ffffff 50%,
-      #e7f7ff 100%
+      #f5fcff 48%,
+      #ffffff 100%
     );
+}
 
-  color: #183b4d;
+#readSelect *,
+#readSelect *::before,
+#readSelect *::after {
+  box-sizing: border-box;
 }
 
 
@@ -39,7 +47,6 @@
 .read-select-inner {
   width: 100%;
   max-width: 1100px;
-
   margin: 0 auto;
 }
 
@@ -50,26 +57,53 @@
 
 .read-select-header {
   text-align: center;
-
   margin-bottom: 35px;
+  padding: 28px 20px 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  box-shadow:
+    0 10px 28px rgba(32, 83, 126, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .read-select-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+  margin-bottom: 15px;
+
+  border-radius: 23px;
+
+  background: linear-gradient(
+    145deg,
+    #ffb34f,
+    #e87913
+  );
+
+  color: #ffffff;
   font-size: 48px;
   line-height: 1;
 
-  margin-bottom: 12px;
+  box-shadow:
+    0 8px 16px rgba(232, 121, 19, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35);
 }
 
 .read-select-header h1 {
   margin: 0 0 12px;
 
   font-size: clamp(30px, 4vw, 46px);
-  font-weight: 800;
+  font-weight: 900;
+  letter-spacing: 0.05em;
 
-  letter-spacing: 0.08em;
-
-  color: #174c68;
+  color: #064b9d;
 }
 
 .read-select-header p {
@@ -77,6 +111,7 @@
 
   font-size: 16px;
   line-height: 1.8;
+  font-weight: 700;
 
   color: #527384;
 }
@@ -88,15 +123,27 @@
 
 .read-setting-section {
   margin-bottom: 28px;
+  padding: 22px 24px 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  box-shadow:
+    0 8px 22px rgba(32, 83, 126, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .read-setting-section h2 {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
+  padding-left: 13px;
 
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 900;
 
-  color: #24566d;
+  color: #0757a3;
+  border-left: 5px solid #ff982e;
 }
 
 
@@ -106,35 +153,38 @@
 
 .read-choice-cards {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
   gap: 12px;
 }
 
 .read-choice-card {
   position: relative;
-
   min-height: 68px;
-
   padding: 14px 18px;
 
-  border: 2px solid #c8dce5;
-  border-radius: 14px;
+  border: 2px solid #d5e7f3;
+  border-radius: 17px;
 
-  background: #ffffff;
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f4faff 100%
+  );
 
-  color: #315466;
-
+  color: #244866;
   font-family: inherit;
 
   cursor: pointer;
 
+  box-shadow:
+    0 4px 10px rgba(32, 83, 126, 0.05),
+    inset 0 1px 0 #ffffff;
+
   transition:
-    transform 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    background 0.15s ease;
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
 }
 
 /* 無効になった選択カード */
@@ -145,46 +195,48 @@
 }
 
 .read-choice-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 
-  border-color: #75b9d5;
+  border-color: #78b9ef;
+
+  background: #f1f9ff;
 
   box-shadow:
-    0 6px 18px rgba(35, 95, 120, 0.12);
+    0 9px 18px rgba(32, 83, 126, 0.12);
 }
 
 .read-choice-card.selected {
-  border-color: #2584ad;
+  border-color: #ef9a35;
 
-  background:
-    linear-gradient(
-      135deg,
-      #eefaff 0%,
-      #dff4ff 100%
-    );
+  background: linear-gradient(
+    145deg,
+    #fffaf2 0%,
+    #ffe9cc 100%
+  );
+
+  color: #a94f08;
 
   box-shadow:
-    0 5px 16px rgba(37, 132, 173, 0.18);
+    0 7px 17px rgba(232, 121, 19, 0.17),
+    inset 0 1px 0 #ffffff;
 }
 
 .read-choice-title {
   display: block;
 
   font-size: 18px;
-  font-weight: 800;
-
+  font-weight: 900;
   line-height: 1.4;
 }
 
 .read-choice-description {
   display: block;
-
   margin-top: 4px;
 
   font-size: 13px;
   font-weight: 500;
 
-  color: #6c8795;
+  color: #668096;
 }
 
 
@@ -215,13 +267,10 @@
 
 .read-count-cards .read-choice-card {
   min-height: 60px;
-
   padding: 10px;
-}
 
-.read-count-cards .read-choice-card {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 
@@ -248,14 +297,19 @@
 
 .digit-select-area {
   margin-top: 16px;
-
   padding: 20px;
 
-  border-radius: 16px;
+  border: 1px solid #c9e3f3;
+  border-radius: 19px;
 
-  background: rgba(255, 255, 255, 0.72);
+  background: linear-gradient(
+    145deg,
+    #f5fbff 0%,
+    #eaf6ff 100%
+  );
 
-  border: 1px solid rgba(120, 180, 205, 0.35);
+  box-shadow:
+    inset 0 2px 5px rgba(32, 83, 126, 0.04);
 }
 
 .digit-select-area h3 {
@@ -264,9 +318,9 @@
   text-align: center;
 
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 900;
 
-  color: #3c687b;
+  color: #0758a8;
 }
 
 
@@ -276,54 +330,58 @@
 
 .digit-buttons {
   display: grid;
-
-  grid-template-columns:
-    repeat(8, minmax(0, 1fr));
-
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 9px;
 }
 
 .digit-buttons button {
   min-height: 52px;
 
-  border: 2px solid #c8dce5;
-  border-radius: 11px;
+  border: 2px solid #d2e4f0;
+  border-radius: 12px;
 
   background: #ffffff;
-
   color: #315466;
 
   font-family: inherit;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 900;
 
   cursor: pointer;
 
+  box-shadow:
+    0 3px 7px rgba(32, 83, 126, 0.05);
+
   transition:
-    transform 0.15s ease,
-    border-color 0.15s ease,
-    background 0.15s ease,
-    box-shadow 0.15s ease;
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .digit-buttons button:hover {
   transform: translateY(-2px);
 
-  border-color: #75b9d5;
+  border-color: #78b9ef;
+  background: #f1f9ff;
 
   box-shadow:
-    0 5px 14px rgba(35, 95, 120, 0.12);
+    0 6px 12px rgba(32, 83, 126, 0.10);
 }
 
 .digit-buttons button.selected {
-  border-color: #2584ad;
+  border-color: #ef9a35;
 
-  background: #dff4ff;
+  background: linear-gradient(
+    145deg,
+    #fffaf2,
+    #ffe9cc
+  );
 
-  color: #176487;
+  color: #a94f08;
 
   box-shadow:
-    0 4px 12px rgba(37, 132, 173, 0.16);
+    0 5px 12px rgba(232, 121, 19, 0.15);
 }
 
 
@@ -333,36 +391,39 @@
 
 .digit-range {
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 14px;
 }
 
 .digit-range select {
   min-width: 150px;
-
   padding: 13px 42px 13px 16px;
 
-  border: 2px solid #c8dce5;
-  border-radius: 12px;
+  border: 2px solid #c9ddea;
+  border-radius: 13px;
 
   background: #ffffff;
-
-  color: #315466;
+  color: #244866;
 
   font-family: inherit;
   font-size: 17px;
   font-weight: 700;
 
   cursor: pointer;
+
+  box-shadow:
+    0 3px 8px rgba(32, 83, 126, 0.05);
+}
+
+.digit-range select:focus {
+  outline: 3px solid rgba(242, 154, 53, 0.2);
+  border-color: #f29a35;
 }
 
 .digit-range span {
   font-size: 22px;
-  font-weight: 800;
-
+  font-weight: 900;
   color: #4d7485;
 }
 
@@ -374,39 +435,42 @@
 .read-summary {
   margin-top: 34px;
   margin-bottom: 22px;
+  padding: 22px 24px;
 
-  padding: 20px 24px;
-
-  border-radius: 16px;
+  border: 2px solid #efbd83;
+  border-radius: 22px;
 
   text-align: center;
 
-  background: #ffffff;
-
-  border: 2px solid #b9dce9;
+  background: linear-gradient(
+    145deg,
+    #fffaf2 0%,
+    #fff0dc 55%,
+    #ffe8ca 100%
+  );
 
   box-shadow:
-    0 7px 20px rgba(35, 95, 120, 0.10);
+    0 10px 24px rgba(32, 83, 126, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .read-summary h2 {
   margin: 0 0 9px;
 
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
 
-  color: #6a8794;
+  color: #b66a20;
 }
 
 .read-summary p {
   margin: 0;
 
   font-size: clamp(17px, 2.5vw, 23px);
-  font-weight: 800;
-
+  font-weight: 900;
   line-height: 1.5;
 
-  color: #175a78;
+  color: #a94f08;
 }
 
 
@@ -416,51 +480,49 @@
 
 .read-start-button {
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 20px;
 
   width: 100%;
-
-  min-height: 72px;
+  min-height: 76px;
 
   margin: 0 auto 16px;
 
-  border: none;
-  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 19px;
 
-  background:
-    linear-gradient(
-      135deg,
-      #2584ad 0%,
-      #176487 100%
-    );
+  background: linear-gradient(
+    110deg,
+    #ffad43 0%,
+    #f28a1d 55%,
+    #e8750b 100%
+  );
 
   color: #ffffff;
 
   font-family: inherit;
-  font-size: 23px;
-  font-weight: 800;
-
-  letter-spacing: 0.08em;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
 
   cursor: pointer;
 
   box-shadow:
-    0 8px 22px rgba(37, 132, 173, 0.25);
+    0 9px 20px rgba(232, 121, 19, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
 
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .read-start-button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 
   box-shadow:
-    0 11px 27px rgba(37, 132, 173, 0.32);
+    0 13px 25px rgba(232, 121, 19, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
 
 .read-start-button:active {
@@ -473,24 +535,31 @@
 }
 
 
-
 /* =========================================================
    ホームへ戻る
 ========================================================= */
 
 .read-home-button {
   display: block;
+
   margin: 28px auto 0;
   padding: 12px 30px;
+
   border: 2px solid #1683e6;
   border-radius: 28px;
+
   background: #ffffff;
   color: #0758a8;
+
   font-family: inherit;
   font-size: 16px;
-  font-weight: 800;
-  box-shadow: 0 3px 10px rgba(29, 76, 112, 0.06);
+  font-weight: 900;
+
+  box-shadow:
+    0 3px 10px rgba(29, 76, 112, 0.06);
+
   cursor: pointer;
+
   transition:
     background 0.18s ease,
     transform 0.18s ease,
@@ -500,12 +569,26 @@
 .read-home-button:hover {
   background: #eef8ff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(29, 76, 112, 0.10);
+
+  box-shadow:
+    0 6px 14px rgba(29, 76, 112, 0.10);
 }
 
 .read-home-button:active {
   transform: scale(0.98);
 }
+
+
+/* =========================================================
+   キーボード操作時のフォーカス表示
+========================================================= */
+
+#readSelect button:focus-visible,
+#readSelect select:focus-visible {
+  outline: 3px solid rgba(242, 154, 53, 0.55);
+  outline-offset: 3px;
+}
+
 
 /* =========================================================
    タブレット
@@ -530,8 +613,7 @@
   }
 
   .digit-buttons {
-    grid-template-columns:
-      repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
 }
@@ -549,9 +631,13 @@
 
   .read-select-header {
     margin-bottom: 25px;
+    padding: 22px 12px;
+    border-radius: 20px;
   }
 
   .read-select-icon {
+    width: 62px;
+    height: 62px;
     font-size: 38px;
   }
 
@@ -563,13 +649,21 @@
     font-size: 14px;
   }
 
+  .read-setting-section {
+    padding: 17px 13px 19px;
+    border-radius: 18px;
+  }
+
+  .read-setting-section h2 {
+    font-size: 18px;
+  }
+
   .read-choice-cards {
     gap: 8px;
   }
 
   .read-choice-card {
     min-height: 58px;
-
     padding: 10px 8px;
   }
 
@@ -598,19 +692,16 @@
   }
 
   .digit-select-area {
-    padding: 15px;
+    padding: 15px 10px;
   }
 
   .digit-buttons {
-    grid-template-columns:
-      repeat(4, minmax(0, 1fr));
-
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
   }
 
   .digit-buttons button {
     min-height: 46px;
-
     font-size: 13px;
   }
 
@@ -621,9 +712,7 @@
   .digit-range select {
     min-width: 0;
     width: 100%;
-
     padding: 11px 8px;
-
     font-size: 15px;
   }
 
@@ -633,7 +722,6 @@
 
   .read-summary {
     margin-top: 26px;
-
     padding: 16px 12px;
   }
 
@@ -642,8 +730,7 @@
   }
 
   .read-start-button {
-    min-height: 64px;
-
+    min-height: 66px;
     font-size: 20px;
   }
 
@@ -651,7 +738,7 @@
 
 
 /* =========================================================
-   横向きスマホ
+   横向きスマートフォン
 ========================================================= */
 
 @media (max-width: 900px) and (orientation: landscape) {
@@ -663,9 +750,13 @@
 
   .read-select-header {
     margin-bottom: 20px;
+    padding-top: 18px;
+    padding-bottom: 18px;
   }
 
   .read-select-icon {
+    width: 52px;
+    height: 52px;
     font-size: 32px;
     margin-bottom: 6px;
   }
