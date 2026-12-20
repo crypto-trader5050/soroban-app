@@ -223,6 +223,15 @@
     </div>
 
     <div class="print-setting-row">
+      <label for="layoutMode">配置方法</label>
+      <select id="layoutMode">
+        <option value="auto" selected>自動（標準）</option>
+        <option value="one-page">１ページ優先</option>
+        <option value="readable">ページ分割優先</option>
+      </select>
+    </div>
+
+    <div class="print-setting-row">
       <label for="pageNumber">ページ番号</label>
       <select id="pageNumber">
         <option value="show" selected>印刷する</option>
@@ -321,31 +330,52 @@
         });
       }
 
-
   // =========================================
-  // かけ算・わり算の自動配置
+  // 3科目の自動配置
   // =========================================
 
   function arrangeSubjectSheets() {
 
-    // 既存の配置をいったん解除
+    const dimensions = getPageDimensions();
+    const availableHeight = dimensions.height - 12;
+    const gapMm = 4;
+
+    const layoutMode =
+      document.getElementById("layoutMode")?.value || "auto";
+
+    const answerSheet =
+      output.querySelector(":scope > .combined-answer-sheet");
+
+    const mitoriContainer =
+      output.querySelector("#problemGeneratedSheets");
+
+    // -----------------------------------------
+    // 前回の自動配置を解除
+    // -----------------------------------------
+
     const existing = output.querySelector("#subjectPrintPages");
 
     if (existing) {
-      while (existing.firstElementChild) {
-        const page = existing.firstElementChild;
 
-        while (page.firstElementChild) {
-          output.insertBefore(page.firstElementChild, existing);
-        }
+      Array.from(existing.querySelectorAll(".kake-print-sheet, .wari-print-sheet"))
+        .forEach(sheet => {
+          output.insertBefore(sheet, existing);
+        });
 
-        page.remove();
-      }
+      Array.from(existing.querySelectorAll("#problemGeneratedSheet"))
+        .forEach(sheet => {
+          if (mitoriContainer) {
+            mitoriContainer.appendChild(sheet);
+          }
+        });
 
       existing.remove();
     }
 
-    // かけ算・わり算の問題用紙を取得
+    // -----------------------------------------
+    // 各科目の問題用紙を取得
+    // -----------------------------------------
+
     const kakeSheets = Array.from(
       output.querySelectorAll(
         ":scope > .kake-print-sheet:not(.wari-print-sheet)"
@@ -358,74 +388,23 @@
       )
     );
 
-    if (!kakeSheets.length && !wariSheets.length) return;
+    const mitoriSheets = mitoriContainer
+      ? Array.from(mitoriContainer.children).filter(sheet =>
+          sheet.id === "problemGeneratedSheet"
+        )
+      : [];
 
-    const dimensions = getPageDimensions();
+    if (
+      !kakeSheets.length &&
+      !wariSheets.length &&
+      !mitoriSheets.length
+    ) {
+      return;
+    }
 
-    // ページ番号用の余白を考慮
-    const availableHeight = dimensions.height - 12;
-
-    const gapMm = 4;
-
-    const pageRoot = document.createElement("div");
-    pageRoot.id = "subjectPrintPages";
-
-    // =========================================
-    // 同じ回数のかけ算・わり算を組み合わせる
-    // =========================================
-
-    const usedWari = new Set();
-    const groups = [];
-
-    kakeSheets.forEach(kake => {
-
-      const round =
-        kake.getAttribute("data-sheet-round") || "";
-
-      const matchIndex = wariSheets.findIndex((wari, i) => {
-
-        return (
-          !usedWari.has(i) &&
-          (wari.getAttribute("data-sheet-round") || "") === round
-        );
-
-      });
-
-      if (matchIndex >= 0) {
-
-        usedWari.add(matchIndex);
-
-        groups.push({
-          kake,
-          wari: wariSheets[matchIndex]
-        });
-
-      } else {
-
-        groups.push({
-          kake,
-          wari: null
-        });
-
-      }
-
-    });
-
-    // 対応するかけ算がないわり算も追加
-    wariSheets.forEach((wari, i) => {
-
-      if (!usedWari.has(i)) {
-        groups.push({
-          kake: null,
-          wari
-        });
-      }
-
-    });
-
-    // =========================================
-    // 半分の幅に収まるか実寸で確認
-    // =========================================
+    // -----------------------------------------
+    // 測定用エリア
+    // -----------------------------------------
 
     const measureBox = document.createElement("div");
 
@@ -441,122 +420,107 @@
 
     document.body.appendChild(measureBox);
 
+    // -----------------------------------------
+    // 問題用紙の高さと幅を測定
+    // -----------------------------------------
 
-    function fitsInColumn(sheet) {
+    function measureSheet(sheet, widthMm, isMitori = false) {
 
-      if (!sheet) return false;
+      if (!sheet) {
+        return {
+          height: 0,
+          widthOkay: false
+        };
+      }
 
       const clone = sheet.cloneNode(true);
 
-      clone.style.setProperty(
-        "display",
-        "block",
-        "important"
-      );
+      clone.style.setProperty("display", "block", "important");
+      clone.style.setProperty("width", `${widthMm}mm`, "important");
+      clone.style.setProperty("max-width", "none", "important");
+      clone.style.setProperty("min-width", "0", "important");
+      clone.style.setProperty("height", "auto", "important");
+      clone.style.setProperty("min-height", "0", "important");
+      clone.style.setProperty("margin", "0", "important");
+      clone.style.setProperty("box-sizing", "border-box", "important");
+      clone.style.setProperty("break-after", "auto", "important");
+      clone.style.setProperty("page-break-after", "auto", "important");
 
-      clone.style.setProperty(
-        "width",
-        `calc((100% - ${gapMm}mm) / 2)`,
-        "important"
-      );
-
-      clone.style.setProperty(
-        "max-width",
-        "none",
-        "important"
-      );
-
-      clone.style.setProperty(
-        "height",
-        "auto",
-        "important"
-      );
-
-      clone.style.setProperty(
-        "min-height",
-        "0",
-        "important"
-      );
-
-      clone.style.setProperty(
-        "margin",
-        "0",
-        "important"
-      );
-
-      clone.style.setProperty(
-        "page-break-after",
-        "auto",
-        "important"
-      );
-
-      clone.style.setProperty(
-        "break-after",
-        "auto",
-        "important"
-      );
+      if (isMitori) {
+        clone.style.setProperty("padding", "4mm", "important");
+      }
 
       measureBox.appendChild(clone);
 
-      // 数字を縮めず、本来必要な幅で測定する
-      const rows = clone.querySelectorAll(
-        '[data-answer-key="true"]'
-      );
+      const height =
+        clone.getBoundingClientRect().height * 25.4 / 96;
 
-      rows.forEach(row => {
-
-        const expression = row.children[1];
-
-        if (!expression) return;
-
-        [expression.children[0], expression.children[2]]
-          .forEach(operand => {
-
-            if (!operand) return;
-
-            operand.style.setProperty(
-              "flex",
-              "0 0 auto",
-              "important"
-            );
-
-            operand.style.setProperty(
-              "width",
-              "max-content",
-              "important"
-            );
-
-            operand.style.setProperty(
-              "min-width",
-              "max-content",
-              "important"
-            );
-
-          });
-
-      });
-
-      // 数字が必要な幅を確保できているか確認
       const widthOkay =
         clone.scrollWidth <= clone.clientWidth + 2;
 
-      const heightMm =
-        clone.getBoundingClientRect().height * 25.4 / 96;
-
-      const heightOkay =
-        heightMm <= availableHeight;
-
       clone.remove();
 
-      return widthOkay && heightOkay;
+      return {
+        height,
+        widthOkay
+      };
     }
 
+    // -----------------------------------------
+    // 用紙の組み合わせを作る
+    // -----------------------------------------
 
-    // =========================================
-    // ページへの配置
-    // =========================================
+    const usedWari = new Set();
 
-    groups.forEach(group => {
+    const subjectGroups = [];
+
+    kakeSheets.forEach(kake => {
+
+      const round =
+        kake.getAttribute("data-sheet-round") || "";
+
+      const index = wariSheets.findIndex((wari, i) => {
+
+        return (
+          !usedWari.has(i) &&
+          (wari.getAttribute("data-sheet-round") || "") === round
+        );
+
+      });
+
+      let wari = null;
+
+      if (index >= 0) {
+        wari = wariSheets[index];
+        usedWari.add(index);
+      }
+
+      subjectGroups.push({
+        kake,
+        wari
+      });
+
+    });
+
+    wariSheets.forEach((wari, i) => {
+
+      if (!usedWari.has(i)) {
+        subjectGroups.push({
+          kake: null,
+          wari
+        });
+      }
+
+    });
+
+    // -----------------------------------------
+    // ページ作成
+    // -----------------------------------------
+
+    const pageRoot = document.createElement("div");
+    pageRoot.id = "subjectPrintPages";
+
+    function createPage() {
 
       const page = document.createElement("section");
 
@@ -565,90 +529,255 @@
       page.style.width = `${dimensions.width}mm`;
       page.style.minHeight = `${dimensions.height}mm`;
       page.style.padding = "0";
+      page.style.boxSizing = "border-box";
 
-      // かけ算・わり算の両方が半分の幅に収まるか
-      const canPair =
-        group.kake &&
-        group.wari &&
-        fitsInColumn(group.kake) &&
-        fitsInColumn(group.wari);
+      return page;
+    }
 
-      if (canPair) {
+    // -----------------------------------------
+    // かけ算・わり算の横並びエリア
+    // -----------------------------------------
 
-        // 両方収まる場合は左右に並べる
-        page.classList.add("is-two-up");
+    function createPair(group, scale = 1) {
 
-        page.appendChild(group.kake);
-        page.appendChild(group.wari);
+      const pair = document.createElement("div");
 
-      } else {
+      pair.className = "subject-print-pair";
 
-        // 収まらない場合は別々のページにする
-        if (group.kake) {
-          page.appendChild(group.kake);
+      pair.style.display = "grid";
+      pair.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+      pair.style.gap = `${gapMm}mm`;
+      pair.style.width = "100%";
+      pair.style.alignItems = "start";
+      pair.style.boxSizing = "border-box";
+
+      [group.kake, group.wari].forEach(sheet => {
+
+        if (!sheet) return;
+
+        sheet.style.setProperty("width", "100%", "important");
+        sheet.style.setProperty("max-width", "none", "important");
+        sheet.style.setProperty("min-width", "0", "important");
+        sheet.style.setProperty("margin", "0", "important");
+        sheet.style.setProperty("min-height", "0", "important");
+        sheet.style.setProperty("page-break-after", "auto", "important");
+        sheet.style.setProperty("break-after", "auto", "important");
+
+        if (scale < 1) {
+          sheet.style.zoom = String(scale);
+          sheet.style.width = `${100 / scale}%`;
         }
 
-        if (group.wari) {
+        pair.appendChild(sheet);
 
-          if (group.kake) {
+      });
 
-            const secondPage =
-              document.createElement("section");
+      return pair;
+    }
 
-            secondPage.className =
-              "subject-print-page";
+    // -----------------------------------------
+    // みとり算の配置
+    // -----------------------------------------
 
-            secondPage.style.width =
-              `${dimensions.width}mm`;
+    function addMitoriToPage(page, sheet, scale = 1) {
 
-            secondPage.style.minHeight =
-              `${dimensions.height}mm`;
+      sheet.style.setProperty("width", "100%", "important");
+      sheet.style.setProperty("max-width", "none", "important");
+      sheet.style.setProperty("min-height", "0", "important");
+      sheet.style.setProperty("margin", "0", "important");
+      sheet.style.setProperty("padding", "4mm", "important");
+      sheet.style.setProperty("box-sizing", "border-box", "important");
+      sheet.style.setProperty("page-break-after", "auto", "important");
+      sheet.style.setProperty("break-after", "auto", "important");
 
-            secondPage.appendChild(group.wari);
-
-            pageRoot.appendChild(page);
-            pageRoot.appendChild(secondPage);
-
-            return;
-          }
-
-          page.appendChild(group.wari);
-        }
-
+      if (scale < 1) {
+        sheet.style.zoom = String(scale);
+        sheet.style.width = `${100 / scale}%`;
       }
 
-      pageRoot.appendChild(page);
+      page.appendChild(sheet);
+    }
+
+    // -----------------------------------------
+    // 各用紙の高さを測定
+    // -----------------------------------------
+
+    const halfWidth = (dimensions.width - gapMm) / 2;
+
+    const measuredGroups = subjectGroups.map(group => {
+
+      const kake = measureSheet(group.kake, halfWidth);
+      const wari = measureSheet(group.wari, halfWidth);
+
+      const pairOkay =
+        (!group.kake || kake.widthOkay) &&
+        (!group.wari || wari.widthOkay);
+
+      return {
+        group,
+        pairOkay,
+        height: Math.max(kake.height, wari.height)
+      };
 
     });
 
+    const measuredMitori = mitoriSheets.map(sheet =>
+      measureSheet(sheet, dimensions.width, true)
+    );
+
+    const pairHeight = measuredGroups.reduce(
+      (total, item) => total + item.height,
+      0
+    );
+
+    const mitoriHeight = measuredMitori.reduce(
+      (total, item) => total + item.height,
+      0
+    );
+
+    const groupGap =
+      measuredGroups.length > 0 && mitoriSheets.length > 0
+        ? gapMm
+        : 0;
+
+    const totalHeight =
+      pairHeight +
+      mitoriHeight +
+      groupGap * (measuredGroups.length + mitoriSheets.length);
+
+    // -----------------------------------------
+    // 1ページに収まるか判定
+    // -----------------------------------------
+
+    const canFitOnePage =
+      measuredGroups.every(item => item.pairOkay) &&
+      totalHeight <= availableHeight;
+
+    // 1ページ優先では縮小率を計算
+    let compactScale = 1;
+
+    if (
+      layoutMode === "one-page" &&
+      totalHeight > availableHeight
+    ) {
+      compactScale = Math.max(
+        0.6,
+        availableHeight / totalHeight
+      );
+    }
+
+    const canUseOnePage =
+      layoutMode === "one-page"
+        ? (
+            measuredGroups.every(item => item.pairOkay) &&
+            totalHeight * compactScale <= availableHeight + 1
+          )
+        : layoutMode === "auto"
+          ? canFitOnePage
+          : false;
+
+    // -----------------------------------------
+    // 3科目を1ページにまとめる
+    // -----------------------------------------
+
+    if (canUseOnePage) {
+
+      const page = createPage();
+
+      page.classList.add("is-combined");
+
+      measuredGroups.forEach(item => {
+
+        const pair = createPair(
+          item.group,
+          compactScale
+        );
+
+        page.appendChild(pair);
+
+      });
+
+      mitoriSheets.forEach(sheet => {
+        addMitoriToPage(page, sheet, compactScale);
+      });
+
+      pageRoot.appendChild(page);
+
+    } else {
+
+      // ---------------------------------------
+      // ページ分割優先・自動で収まらない場合
+      // ---------------------------------------
+
+      measuredGroups.forEach(item => {
+
+        const group = item.group;
+
+        const page = createPage();
+
+        if (
+          item.pairOkay &&
+          group.kake &&
+          group.wari
+        ) {
+
+          page.classList.add("is-two-up");
+
+          page.appendChild(createPair(group));
+
+          pageRoot.appendChild(page);
+
+        } else {
+
+          if (group.kake) {
+
+            const kakePage = createPage();
+            kakePage.appendChild(group.kake);
+            pageRoot.appendChild(kakePage);
+
+          }
+
+          if (group.wari) {
+
+            const wariPage = createPage();
+            wariPage.appendChild(group.wari);
+            pageRoot.appendChild(wariPage);
+
+          }
+
+        }
+
+      });
+
+      // みとり算は用紙ごとにページを分ける
+      mitoriSheets.forEach(sheet => {
+
+        const mitoriPage = createPage();
+
+        addMitoriToPage(mitoriPage, sheet);
+
+        pageRoot.appendChild(mitoriPage);
+
+      });
+
+    }
+
     measureBox.remove();
 
-  // =========================================
-  // 表示順を かけ算 → わり算 → みとり算 → 解答 にする
-  // =========================================
+    // -----------------------------------------
+    // 表示順を維持
+    // -----------------------------------------
 
-  // かけ算・わり算の配置ページを先に追加
-  const answerSheet =
-    output.querySelector(":scope > .combined-answer-sheet");
-
-  if (answerSheet) {
-    output.insertBefore(pageRoot, answerSheet);
-  } else {
-    output.appendChild(pageRoot);
-  }
-
-  // みとり算を取得
-  const mitoriSheets =
-    output.querySelector("#problemGeneratedSheets");
-
-  // みとり算をかけ算・わり算の後ろ、解答の前に移動
-  if (mitoriSheets) {
     if (answerSheet) {
-      output.insertBefore(mitoriSheets, answerSheet);
+      output.insertBefore(pageRoot, answerSheet);
     } else {
-      output.appendChild(mitoriSheets);
+      output.appendChild(pageRoot);
     }
-  }
+
+    // みとり算の元の親は残す
+    if (mitoriContainer) {
+      mitoriContainer.style.display = "none";
+    }
 
   }
 
