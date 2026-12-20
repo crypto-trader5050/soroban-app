@@ -441,6 +441,7 @@
 
     document.body.appendChild(measureBox);
 
+
     function fitsInColumn(sheet) {
 
       if (!sheet) return false;
@@ -497,6 +498,45 @@
 
       measureBox.appendChild(clone);
 
+      // 数字を縮めず、本来必要な幅で測定する
+      const rows = clone.querySelectorAll(
+        '[data-answer-key="true"]'
+      );
+
+      rows.forEach(row => {
+
+        const expression = row.children[1];
+
+        if (!expression) return;
+
+        [expression.children[0], expression.children[2]]
+          .forEach(operand => {
+
+            if (!operand) return;
+
+            operand.style.setProperty(
+              "flex",
+              "0 0 auto",
+              "important"
+            );
+
+            operand.style.setProperty(
+              "width",
+              "max-content",
+              "important"
+            );
+
+            operand.style.setProperty(
+              "min-width",
+              "max-content",
+              "important"
+            );
+
+          });
+
+      });
+
+      // 数字が必要な幅を確保できているか確認
       const widthOkay =
         clone.scrollWidth <= clone.clientWidth + 2;
 
@@ -510,6 +550,7 @@
 
       return widthOkay && heightOkay;
     }
+
 
     // =========================================
     // ページへの配置

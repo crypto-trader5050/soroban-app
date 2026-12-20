@@ -1100,7 +1100,16 @@ document.addEventListener("DOMContentLoaded", () => {
                   border-bottom:2px solid #777;
                 ">${subject.title}</h3>
 
-                ${subject.answers.map((answer, answerIndex) => `
+              ${subject.answers.map((answer, answerIndex) => {
+                const answerText =
+                  formatAnswerNumber(answer.answer);
+
+                const answerFontSize = Math.min(
+                  15,
+                  145 / Math.max(1, answerText.length * 0.62)
+                );
+
+                return `
                   <div style="
                     display:flex;
                     align-items:center;
@@ -1117,16 +1126,25 @@ document.addEventListener("DOMContentLoaded", () => {
                       text-align:right;
                       color:#555;
                       font-family:sans-serif;
+                      flex-shrink:0;
                     ">${answerIndex + 1}.</span>
 
                     <strong style="
+                      display:block;
+                      flex:1 1 auto;
+                      min-width:0;
                       font-family:'Soloburn', sans-serif;
                       font-variant-numeric:tabular-nums;
-                      overflow-wrap:anywhere;
+                      white-space:nowrap;
+                      overflow-wrap:normal;
+                      word-break:normal;
+                      font-size:${answerFontSize}px;
                       font-weight:normal;
-                    ">${escapeAnswerText(formatAnswerNumber(answer.answer))}</strong>
+                    ">${escapeAnswerText(answerText)}</strong>
                   </div>
-                `).join("")}
+                `;
+              }).join("")}
+
               </div>
             `).join("")}
           </div>
