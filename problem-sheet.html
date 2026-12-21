@@ -156,12 +156,8 @@
       background: #fff;
     }
 
-    .subject-print-page.is-two-up {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .subject-print-page > .kake-print-sheet,
-    .subject-print-page > .wari-print-sheet {
+    .subject-print-pair > .kake-print-sheet,
+    .subject-print-pair > .wari-print-sheet {
       width: 100% !important;
       max-width: none !important;
       min-width: 0 !important;
@@ -721,8 +717,8 @@
           group.wari
         ) {
 
-          page.classList.add("is-two-up");
-
+          // ２科目を横並びにする処理は
+          // subject-print-pair 側だけに任せる
           page.appendChild(createPair(group));
 
           pageRoot.appendChild(page);
@@ -858,13 +854,6 @@
           box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
         }
 
-        /* 左右2列に配置 */
-        .subject-print-page.is-two-up {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 4mm !important;
-        }
-
         .subject-print-page > .kake-print-sheet,
         .subject-print-page > .wari-print-sheet {
           width: 100% !important;
@@ -945,14 +934,8 @@
           page-break-after: always;
         }
 
-        .subject-print-page.is-two-up {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 4mm !important;
-        }
-
-        .subject-print-page > .kake-print-sheet,
-        .subject-print-page > .wari-print-sheet {
+        .subject-print-pair > .kake-print-sheet,
+        .subject-print-pair > .wari-print-sheet {
           width: 100% !important;
           max-width: none !important;
           min-width: 0 !important;
