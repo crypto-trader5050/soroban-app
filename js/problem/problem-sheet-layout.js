@@ -536,11 +536,6 @@
     card.className = "layout-item";
     card.dataset.sheetId = item.id;
 
-    const handle = document.createElement("div");
-    handle.className = "layout-item-handle";
-    handle.textContent = `移動：${item.type}`;
-    handle.title = "ここをドラッグして移動";
-
     const content = document.createElement("div");
     content.className = "layout-item-content";
     content.appendChild(item.element);
@@ -551,10 +546,13 @@
     resizeHandle.title = "ドラッグして幅を変更";
     resizeHandle.setAttribute("aria-label", "問題用紙の幅を変更");
 
-    card.append(handle, content, resizeHandle);
+    card.append(content, resizeHandle);
     setCardGeometry(card, x, y, width, height);
 
-    enableMove(card, handle);
+    // 問題用紙全体をドラッグ可能にする
+    enableMove(card, card);
+
+    // 右下のハンドルは幅変更専用
     enableResize(card, resizeHandle);
 
     return card;
@@ -592,112 +590,111 @@
   // ドラッグ移動
   // ========================================
 
-    function enableMove(card, handle) {
+  function enableMove(card, handle) {
     handle.addEventListener("pointerdown", event => {
-        if (event.button !== 0) return;
+      if (event.button !== 0) return;
 
-        event.preventDefault();
-        event.stopPropagation();
+      // 右下の幅変更ハンドルからは移動を開始しない
+      if (event.target.closest(".layout-resize-handle")) return;
 
-        const page = card.parentElement;
-        const dimensions = getPageDimensions();
+      event.preventDefault();
 
-        const original = {
+      const original = {
         x: Number(card.dataset.x),
         y: Number(card.dataset.y),
         width: Number(card.dataset.width),
         height: Number(card.dataset.height)
-        };
+      };
 
-        let lastValid = { ...original };
+      const startX = event.clientX;
+      const startY = event.clientY;
 
-        const startX = event.clientX;
-        const startY = event.clientY;
+      const page = card.parentElement;
+      const dimensions = getPageDimensions();
+      const pageRect = page.getBoundingClientRect();
+      const scale = pageRect.width / dimensions.width;
 
-        const pageRect = page.getBoundingClientRect();
-        const scale = pageRect.width / dimensions.width;
+      let lastValid = { ...original };
 
-        card.classList.add("is-moving");
-        handle.setPointerCapture(event.pointerId);
+      card.classList.add("is-moving");
+      card.setPointerCapture(event.pointerId);
 
-        function move(moveEvent) {
+      function move(moveEvent) {
         const changeX = (moveEvent.clientX - startX) / scale;
         const changeY = (moveEvent.clientY - startY) / scale;
 
         const maxX = Math.max(
-            0,
-            dimensions.width - original.width
+          0,
+          dimensions.width - original.width
         );
 
         const maxY = Math.max(
-            0,
-            dimensions.height - PAGE_GAP - original.height
+          0,
+          dimensions.height - PAGE_GAP - original.height
         );
 
         const newX = Math.max(
-            0,
-            Math.min(maxX, original.x + changeX)
+          0,
+          Math.min(maxX, original.x + changeX)
         );
 
         const newY = Math.max(
-            0,
-            Math.min(maxY, original.y + changeY)
+          0,
+          Math.min(maxY, original.y + changeY)
         );
 
         setCardGeometry(
-            card,
-            newX,
-            newY,
-            original.width,
-            original.height
+          card,
+          newX,
+          newY,
+          original.width,
+          original.height
         );
 
-        // 他の問題用紙と重なったら直前の位置に戻す
         if (hasCollision(card, page)) {
-            setCardGeometry(
+          setCardGeometry(
             card,
             lastValid.x,
             lastValid.y,
             lastValid.width,
             lastValid.height
-            );
-            return;
+          );
+          return;
         }
 
-        // ページ内で重ならない位置を記録
         lastValid = {
-            x: newX,
-            y: newY,
-            width: original.width,
-            height: original.height
+          x: newX,
+          y: newY,
+          width: original.width,
+          height: original.height
         };
-        }
+      }
 
-        function finish() {
+      function finish() {
         handle.removeEventListener("pointermove", move);
         handle.removeEventListener("pointerup", finish);
         handle.removeEventListener("pointercancel", cancel);
 
         card.classList.remove("is-moving");
-        }
+      }
 
-        function cancel() {
+      function cancel() {
         setCardGeometry(
-            card,
-            original.x,
-            original.y,
-            original.width,
-            original.height
+          card,
+          original.x,
+          original.y,
+          original.width,
+          original.height
         );
 
         finish();
-        }
+      }
 
-        handle.addEventListener("pointermove", move);
-        handle.addEventListener("pointerup", finish);
-        handle.addEventListener("pointercancel", cancel);
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", finish);
+      handle.addEventListener("pointercancel", cancel);
     });
-    }
+  }
 
   // ========================================
   // 幅のサイズ変更
