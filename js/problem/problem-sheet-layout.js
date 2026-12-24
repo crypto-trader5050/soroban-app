@@ -586,6 +586,7 @@
       .some(other => other !== card && overlaps(card, other));
   }
 
+
   // ========================================
   // ドラッグ移動
   // ========================================
@@ -594,7 +595,7 @@
     handle.addEventListener("pointerdown", event => {
       if (event.button !== 0) return;
 
-      // 右下の幅変更ハンドルからは移動を開始しない
+      // 幅変更ハンドルからは移動しない
       if (event.target.closest(".layout-resize-handle")) return;
 
       event.preventDefault();
@@ -614,20 +615,17 @@
       const pageRect = page.getBoundingClientRect();
       const scale = pageRect.width / dimensions.width;
 
+      if (!scale) return;
+
       let lastValid = { ...original };
 
       card.classList.add("is-moving");
-      card.setPointerCapture(event.pointerId);
 
       function move(moveEvent) {
         const changeX = (moveEvent.clientX - startX) / scale;
         const changeY = (moveEvent.clientY - startY) / scale;
 
-        const maxX = Math.max(
-          0,
-          dimensions.width - original.width
-        );
-
+        const maxX = Math.max(0, dimensions.width - original.width);
         const maxY = Math.max(
           0,
           dimensions.height - PAGE_GAP - original.height
@@ -671,9 +669,9 @@
       }
 
       function finish() {
-        handle.removeEventListener("pointermove", move);
-        handle.removeEventListener("pointerup", finish);
-        handle.removeEventListener("pointercancel", cancel);
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", finish);
+        document.removeEventListener("pointercancel", cancel);
 
         card.classList.remove("is-moving");
       }
@@ -690,11 +688,12 @@
         finish();
       }
 
-      handle.addEventListener("pointermove", move);
-      handle.addEventListener("pointerup", finish);
-      handle.addEventListener("pointercancel", cancel);
+      document.addEventListener("pointermove", move);
+      document.addEventListener("pointerup", finish);
+      document.addEventListener("pointercancel", cancel);
     });
   }
+
 
   // ========================================
   // 幅のサイズ変更
