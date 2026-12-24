@@ -594,11 +594,11 @@
   function enableMove(card, handle) {
     handle.addEventListener("pointerdown", event => {
       if (event.button !== 0) return;
-
-      // 幅変更ハンドルからは移動しない
       if (event.target.closest(".layout-resize-handle")) return;
 
       event.preventDefault();
+
+      const originalPage = card.parentElement;
 
       const original = {
         x: Number(card.dataset.x),
@@ -610,36 +610,66 @@
       const startX = event.clientX;
       const startY = event.clientY;
 
-      const page = card.parentElement;
       const dimensions = getPageDimensions();
-      const pageRect = page.getBoundingClientRect();
-      const scale = pageRect.width / dimensions.width;
+      const originalRect = originalPage.getBoundingClientRect();
+      const scale = originalRect.width / dimensions.width;
 
       if (!scale) return;
 
-      let lastValid = { ...original };
+      const grabX = (startX - originalRect.left) / scale - original.x;
+      const grabY = (startY - originalRect.top) / scale - original.y;
+
+      let lastValid = {
+        page: originalPage,
+        x: original.x,
+        y: original.y
+      };
 
       card.classList.add("is-moving");
 
       function move(moveEvent) {
-        const changeX = (moveEvent.clientX - startX) / scale;
-        const changeY = (moveEvent.clientY - startY) / scale;
-
-        const maxX = Math.max(0, dimensions.width - original.width);
-        const maxY = Math.max(
-          0,
-          dimensions.height - PAGE_GAP - original.height
+        const pages = Array.from(
+          pageRoot.querySelectorAll(".layout-page")
         );
+
+        const targetPage = pages.find(page => {
+          const rect = page.getBoundingClientRect();
+
+          return (
+            moveEvent.clientX >= rect.left &&
+            moveEvent.clientX <= rect.right &&
+            moveEvent.clientY >= rect.top &&
+            moveEvent.clientY <= rect.bottom
+          );
+        });
+
+        if (!targetPage) return;
+
+        const rect = targetPage.getBoundingClientRect();
+        const targetScale = rect.width / dimensions.width;
+
+        if (!targetScale) return;
 
         const newX = Math.max(
           0,
-          Math.min(maxX, original.x + changeX)
+          Math.min(
+            dimensions.width - original.width,
+            (moveEvent.clientX - rect.left) / targetScale - grabX
+          )
         );
 
         const newY = Math.max(
           0,
-          Math.min(maxY, original.y + changeY)
+          Math.min(
+            dimensions.height - PAGE_GAP - original.height,
+            (moveEvent.clientY - rect.top) / targetScale - grabY
+          )
         );
+
+        // 移動先のページへ仮配置
+        if (card.parentElement !== targetPage) {
+          targetPage.appendChild(card);
+        }
 
         setCardGeometry(
           card,
@@ -649,22 +679,25 @@
           original.height
         );
 
-        if (hasCollision(card, page)) {
+        // 他の用紙と重なる場合は直前の有効位置へ戻す
+        if (hasCollision(card, targetPage)) {
+          lastValid.page.appendChild(card);
+
           setCardGeometry(
             card,
             lastValid.x,
             lastValid.y,
-            lastValid.width,
-            lastValid.height
+            original.width,
+            original.height
           );
+
           return;
         }
 
         lastValid = {
+          page: targetPage,
           x: newX,
-          y: newY,
-          width: original.width,
-          height: original.height
+          y: newY
         };
       }
 
@@ -677,6 +710,8 @@
       }
 
       function cancel() {
+        originalPage.appendChild(card);
+
         setCardGeometry(
           card,
           original.x,
@@ -693,7 +728,6 @@
       document.addEventListener("pointercancel", cancel);
     });
   }
-
 
   // ========================================
   // 幅のサイズ変更
