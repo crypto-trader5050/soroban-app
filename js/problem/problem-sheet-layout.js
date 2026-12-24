@@ -643,6 +643,14 @@
           );
         });
 
+        // 移動先ページの確認
+        console.log(
+          "移動先ページ:",
+          targetPage?.dataset.page,
+          "ページ数:",
+          pages.length
+        );
+
         if (!targetPage) return;
 
         const rect = targetPage.getBoundingClientRect();
@@ -679,8 +687,12 @@
           original.height
         );
 
-        // 他の用紙と重なる場合は直前の有効位置へ戻す
-        if (hasCollision(card, targetPage)) {
+        // 重なり判定
+        const collision = hasCollision(card, targetPage);
+
+        console.log("重なり判定:", collision);
+
+        if (collision) {
           lastValid.page.appendChild(card);
 
           setCardGeometry(
