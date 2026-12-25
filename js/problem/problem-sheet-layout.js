@@ -1010,24 +1010,28 @@
 
     finishPage();
 
-    output.insertBefore(guide, pageRoot);
-    output.appendChild(pageRoot);
-
-    if (answerSheet) {
-        output.appendChild(answerSheet);
-    }
+    // ガイドを追加
+    output.appendChild(guide);
 
     // ページに収まらない用紙がある場合は警告
     if (hasOversizeSheet) {
         const status = document.createElement("p");
         status.className = "layout-status";
         status.textContent =
-        "注意：ページの高さを超える問題用紙があります。幅を広げるか、用紙サイズを変更してください。";
+            "注意：ページの高さを超える問題用紙があります。幅を広げるか、用紙サイズを変更してください。";
 
-        output.insertBefore(status, pageRoot);
-    }
+        output.appendChild(status);
     }
 
+    // 問題用紙を追加
+    output.appendChild(pageRoot);
+
+    // 解答用紙を追加
+    if (answerSheet) {
+        output.appendChild(answerSheet);
+    }
+
+  } // renderLayout() 終了
 
   // ========================================
   // 印刷設定
