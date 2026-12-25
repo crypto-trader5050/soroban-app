@@ -12,6 +12,8 @@
     return;
   }
 
+  console.log("★ problem-sheet-layout.js 実行開始 ★");
+
   alert("problem-sheet-layout.js が読み込まれました");
 
   const paperDimensions = {
