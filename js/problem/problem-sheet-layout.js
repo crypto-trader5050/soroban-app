@@ -536,6 +536,12 @@
     card.className = "layout-item";
     card.dataset.sheetId = item.id;
 
+    // ドラッグ移動の目印
+    const moveLabel = document.createElement("div");
+    moveLabel.className = "layout-item-move-label";
+    moveLabel.textContent = "↕ ドラッグして移動";
+
+    // 問題用紙本体
     const content = document.createElement("div");
     content.className = "layout-item-content";
     content.appendChild(item.element);
@@ -546,7 +552,7 @@
     resizeHandle.title = "ドラッグして幅を変更";
     resizeHandle.setAttribute("aria-label", "問題用紙の幅を変更");
 
-    card.append(content, resizeHandle);
+    card.append(moveLabel, content, resizeHandle);
     setCardGeometry(card, x, y, width, height);
 
     // 問題用紙全体をドラッグ可能にする
@@ -643,14 +649,6 @@
           );
         });
 
-        // 移動先ページの確認
-        console.log(
-          "移動先ページ:",
-          targetPage?.dataset.page,
-          "ページ数:",
-          pages.length
-        );
-
         if (!targetPage) return;
 
         const rect = targetPage.getBoundingClientRect();
@@ -689,8 +687,6 @@
 
         // 重なり判定
         const collision = hasCollision(card, targetPage);
-
-        console.log("重なり判定:", collision);
 
         if (collision) {
           lastValid.page.appendChild(card);
@@ -873,6 +869,35 @@
     pageRoot = document.createElement("div");
     pageRoot.id = "layoutPages";
 
+    // 操作ガイドを作成
+    const oldGuide = output.querySelector(".layout-instruction-guide");
+    if (oldGuide) oldGuide.remove();
+
+    const guide = document.createElement("div");
+    guide.className = "layout-instruction-guide";
+
+    const guideTitle = document.createElement("strong");
+    guideTitle.textContent = "問題用紙の配置を自由に調整できます";
+
+    const guideMove = document.createElement("p");
+    guideMove.textContent =
+      "① 移動：問題用紙をつかんでドラッグします。";
+
+    const guideResize = document.createElement("p");
+    guideResize.textContent =
+      "② 幅の調整：右下の青いつまみをドラッグします。";
+
+    const guidePage = document.createElement("p");
+    guidePage.textContent =
+      "③ ページ移動：別のページの空いている場所へドラッグします。";
+
+    guide.append(
+      guideTitle,
+      guideMove,
+      guideResize,
+      guidePage
+    );
+
     const oldStatus = output.querySelector(".layout-status");
     if (oldStatus) oldStatus.remove();
 
@@ -945,6 +970,7 @@
 
     finishPage();
 
+    output.insertBefore(guide, pageRoot);
     output.appendChild(pageRoot);
 
     if (answerSheet) {
