@@ -12,6 +12,8 @@
     return;
   }
 
+  alert("problem-sheet-layout.js が読み込まれました");
+
   const paperDimensions = {
     A4: [210, 297],
     B5: [182, 257],
