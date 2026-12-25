@@ -905,24 +905,34 @@
 
         const diagnostic = document.createElement("div");
 
-        diagnostic.style.cssText = `
-            margin: 20px;
-            padding: 20px;
-            border: 2px solid #d97706;
-            background: #fff7ed;
-            color: #333;
-            font-size: 16px;
-            line-height: 1.8;
-        `;
+        diagnostic.style.cssText =
+            "margin:20px;padding:20px;border:2px solid #d97706;" +
+            "background:#fff7ed;color:#333;font-size:16px;line-height:2;";
 
-        diagnostic.innerHTML = `
-            <strong>問題用紙の読み込み診断</strong><br>
-            かけ算：${kakeSheets.length} 枚<br>
-            わり算：${wariSheets.length} 枚<br>
-            見取算：${mitoriSheets.length} 枚<br>
-            <br>
-            保存データ：${savedHTML.length} 文字
-        `;
+        const kakeCount = output.querySelectorAll(
+            ".kake-print-sheet:not(.wari-print-sheet)"
+        ).length;
+
+        const wariCount = output.querySelectorAll(
+            ".wari-print-sheet"
+        ).length;
+
+        const mitoriContainer = output.querySelector(
+            "#problemGeneratedSheets"
+        );
+
+        const mitoriCount = mitoriContainer
+            ? Array.from(mitoriContainer.children).filter(
+                item => item.id === "problemGeneratedSheet"
+            ).length
+            : 0;
+
+        diagnostic.textContent =
+            "問題用紙の読み込み診断：" +
+            " かけ算 " + kakeCount + "枚 /" +
+            " わり算 " + wariCount + "枚 /" +
+            " 見取算 " + mitoriCount + "枚 /" +
+            " 保存データ " + savedHTML.length + "文字";
 
         output.replaceChildren(diagnostic);
 
