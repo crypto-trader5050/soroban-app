@@ -902,7 +902,30 @@
     if (oldStatus) oldStatus.remove();
 
     if (!sheetItems.length) {
-        output.appendChild(pageRoot);
+
+        const diagnostic = document.createElement("div");
+
+        diagnostic.style.cssText = `
+            margin: 20px;
+            padding: 20px;
+            border: 2px solid #d97706;
+            background: #fff7ed;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.8;
+        `;
+
+        diagnostic.innerHTML = `
+            <strong>問題用紙の読み込み診断</strong><br>
+            かけ算：${kakeSheets.length} 枚<br>
+            わり算：${wariSheets.length} 枚<br>
+            見取算：${mitoriSheets.length} 枚<br>
+            <br>
+            保存データ：${savedHTML.length} 文字
+        `;
+
+        output.replaceChildren(diagnostic);
+
         return;
     }
 
