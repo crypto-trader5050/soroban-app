@@ -38,6 +38,9 @@
 
   const savedHTML = sessionStorage.getItem("generatedProblemSheets");
 
+  console.log("保存データ:", savedHTML);
+  console.log("保存データの文字数:", savedHTML ? savedHTML.length : 0);
+
   if (!savedHTML) {
     const message = document.createElement("p");
     message.className = "problem-sheet-message";
