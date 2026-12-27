@@ -536,6 +536,21 @@
     card.dataset.y = String(y);
     card.dataset.width = String(width);
     card.dataset.height = String(height);
+
+    const content = card.querySelector(".layout-item-content");
+
+    if (content) {
+      const baseWidth = Number(card.dataset.baseWidth);
+      const baseHeight = Number(card.dataset.baseHeight);
+
+      const scaleX = width / baseWidth;
+      const scaleY = height / baseHeight;
+
+      content.style.width = `${baseWidth}mm`;
+      content.style.height = `${baseHeight}mm`;
+      content.style.transform =
+        `scale(${scaleX}, ${scaleY})`;
+    }
   }
 
   function createCard(item, x, y, width, height) {
@@ -543,30 +558,54 @@
     card.className = "layout-item";
     card.dataset.sheetId = item.id;
 
-    // ドラッグ移動の目印
+    // 元の問題用紙サイズを保存
+    card.dataset.baseWidth = String(width);
+    card.dataset.baseHeight = String(height);
+
     const moveLabel = document.createElement("div");
     moveLabel.className = "layout-item-move-label";
     moveLabel.textContent = "↕ ドラッグして移動";
 
-    // 問題用紙本体
     const content = document.createElement("div");
     content.className = "layout-item-content";
     content.appendChild(item.element);
 
-    const resizeHandle = document.createElement("button");
-    resizeHandle.type = "button";
-    resizeHandle.className = "layout-resize-handle";
-    resizeHandle.title = "ドラッグして幅を変更";
-    resizeHandle.setAttribute("aria-label", "問題用紙の幅を変更");
+    // 横方向のつまみ
+    const resizeX = document.createElement("button");
+    resizeX.type = "button";
+    resizeX.className = "layout-resize-handle resize-x";
+    resizeX.dataset.axis = "x";
+    resizeX.title = "横幅を変更";
 
-    card.append(moveLabel, content, resizeHandle);
+    // 縦方向のつまみ
+    const resizeY = document.createElement("button");
+    resizeY.type = "button";
+    resizeY.className = "layout-resize-handle resize-y";
+    resizeY.dataset.axis = "y";
+    resizeY.title = "高さを変更";
+
+    // 右下の縦横同時変更つまみ
+    const resizeXY = document.createElement("button");
+    resizeXY.type = "button";
+    resizeXY.className = "layout-resize-handle resize-xy";
+    resizeXY.dataset.axis = "xy";
+    resizeXY.title = "縦横を同時に変更";
+
+    card.append(
+      moveLabel,
+      content,
+      resizeX,
+      resizeY,
+      resizeXY
+    );
+
     setCardGeometry(card, x, y, width, height);
 
-    // 問題用紙全体をドラッグ可能にする
     enableMove(card, card);
 
-    // 右下のハンドルは幅変更専用
-    enableResize(card, resizeHandle);
+    enableResize(card, resizeX);
+    enableResize(card, resizeY);
+    enableResize(card, resizeXY);
 
     return card;
   }
@@ -748,117 +787,122 @@
   // 幅のサイズ変更
   // ========================================
 
-    function enableResize(card, handle) {
+  function enableResize(card, handle) {
     handle.addEventListener("pointerdown", event => {
-        if (event.button !== 0) return;
+      if (event.button !== 0) return;
 
-        event.preventDefault();
-        event.stopPropagation();
+      event.preventDefault();
+      event.stopPropagation();
 
-        const startX = event.clientX;
+      const axis = handle.dataset.axis;
 
-        const originalWidth = Number(card.dataset.width);
-        const originalHeight = Number(card.dataset.height);
-        const originalX = Number(card.dataset.x);
-        const originalY = Number(card.dataset.y);
+      const startX = event.clientX;
+      const startY = event.clientY;
 
-        const page = card.parentElement;
-        const dimensions = getPageDimensions();
+      const original = {
+        x: Number(card.dataset.x),
+        y: Number(card.dataset.y),
+        width: Number(card.dataset.width),
+        height: Number(card.dataset.height)
+      };
 
-        const pageWidth = dimensions.width;
-        const pageHeight = dimensions.height - PAGE_GAP;
+      const page = card.parentElement;
+      const dimensions = getPageDimensions();
 
-        const pageRect = page.getBoundingClientRect();
-        const scale = pageRect.width / pageWidth;
+      const pageRect = page.getBoundingClientRect();
+      const scale = pageRect.width / dimensions.width;
 
-        const item = sheetItems.find(
-        entry => entry.id === card.dataset.sheetId
-        );
+      if (!scale) return;
 
-        if (!item) return;
+      const pageWidth = dimensions.width;
+      const pageHeight = dimensions.height - PAGE_GAP;
 
-        let lastValid = {
-        x: originalX,
-        y: originalY,
-        width: originalWidth,
-        height: originalHeight
-        };
+      let lastValid = { ...original };
 
-        handle.setPointerCapture(event.pointerId);
-        card.classList.add("is-moving");
+      handle.setPointerCapture(event.pointerId);
+      card.classList.add("is-moving");
 
-        function resize(moveEvent) {
-        const changeMm = (moveEvent.clientX - startX) / scale;
+      function resize(moveEvent) {
+        const changeX = (moveEvent.clientX - startX) / scale;
+        const changeY = (moveEvent.clientY - startY) / scale;
 
-        const maxWidth = pageWidth - originalX;
+        let newWidth = original.width;
+        let newHeight = original.height;
 
-        const newWidth = Math.max(
-            MIN_RESIZE_WIDTH,
-            Math.min(maxWidth, originalWidth + changeMm)
-        );
-
-        const measured = measureSheet(item.element, newWidth);
-
-        // ページの下にはみ出す場合は変更しない
-        if (originalY + measured.height > pageHeight) {
-            return;
+        if (axis === "x" || axis === "xy") {
+          newWidth = Math.max(
+            Number(card.dataset.baseWidth) * 0.25,
+            Math.min(
+              pageWidth - original.x,
+              original.width + changeX
+            )
+          );
         }
 
-        // 仮に新しいサイズを適用
+        if (axis === "y" || axis === "xy") {
+          newHeight = Math.max(
+            Number(card.dataset.baseHeight) * 0.25,
+            Math.min(
+              pageHeight - original.y,
+              original.height + changeY
+            )
+          );
+        }
+
+        const next = {
+          x: original.x,
+          y: original.y,
+          width: newWidth,
+          height: newHeight
+        };
+
         setCardGeometry(
-            card,
-            originalX,
-            originalY,
-            newWidth,
-            measured.height
+          card,
+          next.x,
+          next.y,
+          next.width,
+          next.height
         );
 
-        // 他の問題用紙と重なる場合は元に戻す
         if (hasCollision(card, page)) {
-            setCardGeometry(
+          setCardGeometry(
             card,
             lastValid.x,
             lastValid.y,
             lastValid.width,
             lastValid.height
-            );
-            return;
+          );
+          return;
         }
 
-        // 問題がなければ、このサイズを有効な状態として保存
-        lastValid = {
-            x: originalX,
-            y: originalY,
-            width: newWidth,
-            height: measured.height
-        };
-        }
+        lastValid = { ...next };
+      }
 
-        function finish() {
+      function finish() {
         handle.removeEventListener("pointermove", resize);
         handle.removeEventListener("pointerup", finish);
         handle.removeEventListener("pointercancel", cancel);
 
         card.classList.remove("is-moving");
-        }
+      }
 
-        function cancel() {
+      function cancel() {
         setCardGeometry(
-            card,
-            originalX,
-            originalY,
-            originalWidth,
-            originalHeight
+          card,
+          original.x,
+          original.y,
+          original.width,
+          original.height
         );
 
         finish();
-        }
+      }
 
-        handle.addEventListener("pointermove", resize);
-        handle.addEventListener("pointerup", finish);
-        handle.addEventListener("pointercancel", cancel);
+      handle.addEventListener("pointermove", resize);
+      handle.addEventListener("pointerup", finish);
+      handle.addEventListener("pointercancel", cancel);
     });
-    }
+  }
 
   // ========================================
   // 自動配置
@@ -892,7 +936,7 @@
 
     const guideResize = document.createElement("p");
     guideResize.textContent =
-      "② 幅の調整：右下の青いつまみをドラッグします。";
+      "② サイズ変更：右端で横、下端で縦、右下で縦横を同時に調整できます。";
 
     const guidePage = document.createElement("p");
     guidePage.textContent =

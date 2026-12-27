@@ -217,8 +217,13 @@ body {
 /* 問題用紙本体 */
 
 .layout-item-content {
-  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
   box-sizing: border-box;
+  transform-origin: top left;
+  overflow: visible;
 }
 
 .layout-item-content > .kake-print-sheet,
@@ -282,21 +287,48 @@ body {
   min-height: 44mm;
 }
 
-/* サイズ変更用のつまみ */
-
+/* サイズ変更用のつまみ共通 */
 .layout-resize-handle {
   position: absolute;
   z-index: 35;
-  right: -1px;
-  bottom: -1px;
-  width: 17px;
-  height: 17px;
   padding: 0;
   border: 1px solid #fff;
-  border-radius: 3px;
+  border-radius: 4px;
   background: #1683e6;
-  cursor: nwse-resize;
   touch-action: none;
+}
+
+/* 横方向 */
+.layout-resize-handle.resize-x {
+  top: 50%;
+  right: -7px;
+  width: 14px;
+  height: 30px;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
+
+/* 縦方向 */
+.layout-resize-handle.resize-y {
+  bottom: -7px;
+  left: 50%;
+  width: 30px;
+  height: 14px;
+  transform: translateX(-50%);
+  cursor: ns-resize;
+}
+
+/* 縦横同時 */
+.layout-resize-handle.resize-xy {
+  right: -1px;
+  bottom: -1px;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+}
+
+.layout-resize-handle:hover {
+  background: #075eaa;
 }
 
 .layout-resize-handle::after {
