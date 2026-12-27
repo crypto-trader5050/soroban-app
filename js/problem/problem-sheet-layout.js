@@ -560,12 +560,16 @@
 
       blankSpacingMap.set(element, values);
 
-      // 問題番号列・行の高さ・固定幅を記録
+      // 最初の寸法を保存する
       const sizes = {
         gridTemplateColumns: style.gridTemplateColumns,
         minHeight: parseFloat(style.minHeight),
         width: parseFloat(style.width),
-        height: parseFloat(style.height)
+        height: parseFloat(style.height),
+
+        // 空欄・演算記号などの元のインライン寸法
+        inlineWidth: parseFloat(element.style.width),
+        inlineHeight: parseFloat(element.style.height)
       };
 
       blankSizeMap.set(element, sizes);
@@ -583,45 +587,109 @@
 
     elements.forEach(element => {
       const base = blankSpacingMap.get(element);
-      if (!base) return;
+      const sizes = blankSizeMap.get(element);
 
-      const horizontal = [
-        "columnGap",
-        "marginLeft",
-        "marginRight",
-        "paddingLeft",
-        "paddingRight"
-      ];
+      if (base) {
+        const horizontal = [
+          "columnGap",
+          "marginLeft",
+          "marginRight",
+          "paddingLeft",
+          "paddingRight"
+        ];
 
-      const vertical = [
-        "rowGap",
-        "marginTop",
-        "marginBottom",
-        "paddingTop",
-        "paddingBottom"
-      ];
+        const vertical = [
+          "rowGap",
+          "marginTop",
+          "marginBottom",
+          "paddingTop",
+          "paddingBottom"
+        ];
 
-      horizontal.forEach(property => {
-        if (base[property] === null) return;
+        horizontal.forEach(property => {
+          if (base[property] === null) return;
 
+          element.style.setProperty(
+            property.replace(/[A-Z]/g, m => "-" + m.toLowerCase()),
+            `${base[property] * ratioX}px`,
+            "important"
+          );
+        });
+
+        vertical.forEach(property => {
+          if (base[property] === null) return;
+
+          element.style.setProperty(
+            property.replace(/[A-Z]/g, m => "-" + m.toLowerCase()),
+            `${base[property] * ratioY}px`,
+            "important"
+          );
+        });
+      }
+
+      if (!sizes) return;
+
+      // 問題番号の列幅を横方向の倍率で変更
+      if (
+        element.matches('[data-answer-key="true"]') &&
+        sizes.gridTemplateColumns
+      ) {
+        const firstColumn = parseFloat(
+          sizes.gridTemplateColumns
+        );
+
+        if (Number.isFinite(firstColumn)) {
+          element.style.setProperty(
+            "grid-template-columns",
+            `${firstColumn * ratioX}px minmax(0, 1fr)`,
+            "important"
+          );
+        }
+      }
+
+      // 問題番号を含む各行の高さを縦方向の倍率で変更
+      if (
+        element.matches('[data-answer-key="true"]') &&
+        Number.isFinite(sizes.minHeight) &&
+        sizes.minHeight > 0
+      ) {
         element.style.setProperty(
-          property.replace(/[A-Z]/g, m => "-" + m.toLowerCase()),
-          `${base[property] * ratioX}px`,
+          "min-height",
+          `${sizes.minHeight * ratioY}px`,
           "important"
         );
-      });
+      }
 
-      vertical.forEach(property => {
-        if (base[property] === null) return;
+      // 固定幅・固定高さを持つ空欄や演算記号の寸法を変更
+      if (element.tagName === "SPAN") {
+        const originalWidth = sizes.inlineWidth;
+        const originalHeight = sizes.inlineHeight;
 
-        element.style.setProperty(
-          property.replace(/[A-Z]/g, m => "-" + m.toLowerCase()),
-          `${base[property] * ratioY}px`,
-          "important"
-        );
-      });
+        if (
+          Number.isFinite(originalWidth) &&
+          originalWidth > 0
+        ) {
+          element.style.setProperty(
+            "width",
+            `${originalWidth * ratioX}px`,
+            "important"
+          );
+        }
+
+        if (
+          Number.isFinite(originalHeight) &&
+          originalHeight > 0
+        ) {
+          element.style.setProperty(
+            "height",
+            `${originalHeight * ratioY}px`,
+            "important"
+          );
+        }
+      }
     });
   }
+
 
   // ========================================
   // 用紙のサイズと位置を設定
@@ -1149,11 +1217,6 @@
         );
 
         page.appendChild(card);
-
-        // 画面に配置した後で元の余白を記録
-        captureBlankSpacing(
-          card.querySelector(".layout-item-content")
-        );
         });
 
         y += rowHeight + ITEM_GAP;
@@ -1176,6 +1239,11 @@
 
     // 問題用紙を追加
     output.appendChild(pageRoot);
+
+    // ページを画面に配置してから、各カードの元の寸法を記録
+    pageRoot.querySelectorAll(".layout-item-content").forEach(content => {
+      captureBlankSpacing(content);
+    });
 
     // 解答用紙を追加
     if (answerSheet) {
