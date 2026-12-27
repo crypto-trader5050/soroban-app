@@ -527,6 +527,7 @@
   // ========================================
 
   const blankSpacingMap = new WeakMap();
+  const blankSizeMap = new WeakMap();
 
   function captureBlankSpacing(content) {
     const elements = [
@@ -558,6 +559,16 @@
       });
 
       blankSpacingMap.set(element, values);
+
+      // 問題番号列・行の高さ・固定幅を記録
+      const sizes = {
+        gridTemplateColumns: style.gridTemplateColumns,
+        minHeight: parseFloat(style.minHeight),
+        width: parseFloat(style.width),
+        height: parseFloat(style.height)
+      };
+
+      blankSizeMap.set(element, sizes);
     });
   }
 
@@ -660,7 +671,6 @@
     const content = document.createElement("div");
     content.className = "layout-item-content";
     content.appendChild(item.element);
-    captureBlankSpacing(content);
 
     // 横方向のつまみ
     const resizeX = document.createElement("button");
@@ -1139,6 +1149,11 @@
         );
 
         page.appendChild(card);
+
+        // 画面に配置した後で元の余白を記録
+        captureBlankSpacing(
+          card.querySelector(".layout-item-content")
+        );
         });
 
         y += rowHeight + ITEM_GAP;
