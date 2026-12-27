@@ -586,6 +586,247 @@
 </div>
 
 <!-- ==================================================
+     問題作成 基本設定画面
+================================================== -->
+
+<style>
+#problemBasicSetup {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #edf7f1, #f5f8f5);
+  box-sizing: border-box;
+}
+
+.problem-basic-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.problem-basic-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.problem-basic-header h1 {
+  font-size: 30px;
+  color: #245b43;
+  margin-bottom: 10px;
+}
+
+.problem-basic-header p {
+  color: #66756c;
+  line-height: 1.7;
+}
+
+.problem-basic-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(30, 70, 45, 0.07);
+}
+
+.problem-basic-section h2 {
+  font-size: 19px;
+  color: #285b43;
+  margin: 0 0 18px;
+}
+
+.problem-basic-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.problem-basic-option {
+  display: block;
+  cursor: pointer;
+}
+
+.problem-basic-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.problem-basic-option span {
+  display: block;
+  padding: 17px 12px;
+  border: 2px solid #dce8df;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  color: #40564a;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.problem-basic-option input:checked + span {
+  border-color: #31865a;
+  background: #eaf6ee;
+  color: #236b43;
+}
+
+.problem-basic-option input:focus-visible + span {
+  outline: 3px solid #83b99a;
+  outline-offset: 3px;
+}
+
+.problem-basic-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #ccd9d0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.problem-basic-next {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #28764b;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 28px;
+}
+
+.problem-basic-back {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: #52665a;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .problem-basic-options {
+    grid-template-columns: 1fr;
+  }
+
+  .problem-basic-section {
+    padding: 19px;
+  }
+}
+</style>
+
+<div id="problemBasicSetup" style="display:none;">
+
+  <div class="problem-basic-inner">
+
+    <header class="problem-basic-header">
+      <h1>問題作成</h1>
+      <p>
+        作成する問題の基本設定を行います。<br>
+        まずは検定・競技の基準を選択してください。
+      </p>
+    </header>
+
+    <!-- 検定・競技の基準 -->
+    <section class="problem-basic-section">
+
+      <h2>① 検定・競技の基準</h2>
+
+      <div class="problem-basic-options">
+
+        <label class="problem-basic-option">
+          <input type="radio" name="problemStandard"
+                 value="zenshuren" checked>
+          <span>全珠連</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="radio" name="problemStandard"
+                 value="nichishuren">
+          <span>日珠連</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="radio" name="problemStandard"
+                 value="nissho">
+          <span>日商</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="radio" name="problemStandard"
+                 value="free">
+          <span>自由設定</span>
+        </label>
+
+      </div>
+
+    </section>
+
+    <!-- 試験情報 -->
+    <section class="problem-basic-section">
+
+      <h2>② 試験・競技の名称</h2>
+
+      <input
+        type="text"
+        id="problemExamTitle"
+        class="problem-basic-input"
+        placeholder="例：第75回 高知県珠算選手権大会">
+
+    </section>
+
+    <!-- 問題種目 -->
+    <section class="problem-basic-section">
+
+      <h2>③ 作成する問題種目</h2>
+
+      <div class="problem-basic-options">
+
+        <label class="problem-basic-option">
+          <input type="checkbox"
+                 name="problemBasicType"
+                 value="kake" checked>
+          <span>かけ算・かけ暗算</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="checkbox"
+                 name="problemBasicType"
+                 value="wari" checked>
+          <span>わり算・わり暗算</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="checkbox"
+                 name="problemBasicType"
+                 value="mitori" checked>
+          <span>みとり算・みとり暗算</span>
+        </label>
+
+      </div>
+
+    </section>
+
+    <button
+      type="button"
+      class="problem-basic-next"
+      onclick="openProblemDetails()">
+      次へ進む
+    </button>
+
+    <button
+      type="button"
+      class="problem-basic-back"
+      onclick="backHome()">
+      ← ホームへ戻る
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ==================================================
      問題作成 メニュー
 ================================================== -->
 

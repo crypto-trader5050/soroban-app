@@ -242,18 +242,49 @@ function backToFlashSelect() {
 }
 
 // =====================
-
-// 問題作成画面へ
-
+// 問題作成・基本設定画面へ
 // =====================
 function goPrint() {
 
   document.getElementById("home").style.display = "none";
-
   document.getElementById("flashSelect").style.display = "none";
-
   document.getElementById("readSelect").style.display = "none";
 
+  document.getElementById("problemPrintSelect").style.display = "none";
+  document.getElementById("problemBasicSetup").style.display = "block";
+
+}
+
+
+// =====================
+// 基本設定から詳細設定へ
+// =====================
+function openProblemDetails() {
+
+  const selectedTypes = Array.from(
+    document.querySelectorAll(
+      'input[name="problemBasicType"]:checked'
+    )
+  ).map(input => input.value);
+
+  if (selectedTypes.length === 0) {
+    alert("作成する問題種目を1つ以上選択してください。");
+    return;
+  }
+
+  document.querySelectorAll(".problem-type-card").forEach(card => {
+
+    const type = card.dataset.problemType;
+
+    card.style.display = selectedTypes.includes(type) ? "" : "none";
+
+    if (!selectedTypes.includes(type)) {
+      card.classList.remove("expanded");
+    }
+
+  });
+
+  document.getElementById("problemBasicSetup").style.display = "none";
   document.getElementById("problemPrintSelect").style.display = "block";
 
 }
@@ -1165,6 +1196,7 @@ function backHome() {
   document.getElementById("levelSelect").style.display = "none";
   document.getElementById("app").style.display = "none";
   document.getElementById("problemPrintSelect").style.display = "none";
+  document.getElementById("problemBasicSetup").style.display = "none";
 
   document.getElementById("homeBtn").style.display = "block";
 }
