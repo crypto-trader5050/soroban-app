@@ -523,6 +523,96 @@
   }
 
   // ========================================
+  // 問題用紙の空白だけを縮める
+  // ========================================
+
+  const blankSpacingMap = new WeakMap();
+
+  function captureBlankSpacing(content) {
+    const elements = [
+      content,
+      ...content.querySelectorAll("*")
+    ];
+
+    elements.forEach(element => {
+      const style = getComputedStyle(element);
+
+      const properties = [
+        "columnGap",
+        "rowGap",
+        "marginLeft",
+        "marginRight",
+        "marginTop",
+        "marginBottom",
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom"
+      ];
+
+      const values = {};
+
+      properties.forEach(property => {
+        const value = parseFloat(style[property]);
+        values[property] = Number.isFinite(value) ? value : null;
+      });
+
+      blankSpacingMap.set(element, values);
+    });
+  }
+
+  function applyBlankSpacingRatio(card, ratioX, ratioY) {
+    const content = card.querySelector(".layout-item-content");
+    if (!content) return;
+
+    const elements = [
+      content,
+      ...content.querySelectorAll("*")
+    ];
+
+    elements.forEach(element => {
+      const base = blankSpacingMap.get(element);
+      if (!base) return;
+
+      const horizontal = [
+        "columnGap",
+        "marginLeft",
+        "marginRight",
+        "paddingLeft",
+        "paddingRight"
+      ];
+
+      const vertical = [
+        "rowGap",
+        "marginTop",
+        "marginBottom",
+        "paddingTop",
+        "paddingBottom"
+      ];
+
+      horizontal.forEach(property => {
+        if (base[property] === null) return;
+
+        element.style.setProperty(
+          property.replace(/[A-Z]/g, m => "-" + m.toLowerCase()),
+          `${base[property] * ratioX}px`,
+          "important"
+        );
+      });
+
+      vertical.forEach(property => {
+        if (base[property] === null) return;
+
+        element.style.setProperty(
+          property.replace(/[A-Z]/g, m => "-" + m.toLowerCase()),
+          `${base[property] * ratioY}px`,
+          "important"
+        );
+      });
+    });
+  }
+
+  // ========================================
   // 用紙のサイズと位置を設定
   // ========================================
 
@@ -543,13 +633,14 @@
       const baseWidth = Number(card.dataset.baseWidth);
       const baseHeight = Number(card.dataset.baseHeight);
 
-      const scaleX = width / baseWidth;
-      const scaleY = height / baseHeight;
+      const ratioX = width / baseWidth;
+      const ratioY = height / baseHeight;
 
-      content.style.width = `${baseWidth}mm`;
-      content.style.height = `${baseHeight}mm`;
-      content.style.transform =
-        `scale(${scaleX}, ${scaleY})`;
+      content.style.width = `${width}mm`;
+      content.style.height = `${height}mm`;
+      content.style.transform = "none";
+
+      applyBlankSpacingRatio(card, ratioX, ratioY);
     }
   }
 
@@ -569,6 +660,7 @@
     const content = document.createElement("div");
     content.className = "layout-item-content";
     content.appendChild(item.element);
+    captureBlankSpacing(content);
 
     // 横方向のつまみ
     const resizeX = document.createElement("button");
