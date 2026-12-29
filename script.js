@@ -255,11 +255,10 @@ function goPrint() {
 
 }
 
-
 // =====================
-// 基本設定から詳細設定へ
+// 問題作成・基本設定の表示更新
 // =====================
-function openProblemDetails() {
+function updateProblemBasicOptions() {
 
   const selectedTypes = Array.from(
     document.querySelectorAll(
@@ -267,26 +266,32 @@ function openProblemDetails() {
     )
   ).map(input => input.value);
 
-  if (selectedTypes.length === 0) {
-    alert("作成する問題種目を1つ以上選択してください。");
-    return;
-  }
+  // 自由設定の名称欄
+  const standard = document.querySelector(
+    'input[name="problemStandard"]:checked'
+  )?.value;
 
-  document.querySelectorAll(".problem-type-card").forEach(card => {
+  document.getElementById("problemFreeNameArea").style.display =
+    standard === "free" ? "block" : "none";
 
-    const type = card.dataset.problemType;
+  // 選択された種目ごとに級の欄を表示
+  document.getElementById("problemGradeSection").style.display =
+    selectedTypes.length > 0 ? "block" : "none";
 
-    card.style.display = selectedTypes.includes(type) ? "" : "none";
+  document.getElementById("problemGradeKake").style.display =
+    selectedTypes.includes("kake") ? "block" : "none";
 
-    if (!selectedTypes.includes(type)) {
-      card.classList.remove("expanded");
-    }
+  document.getElementById("problemGradeWari").style.display =
+    selectedTypes.includes("wari") ? "block" : "none";
 
-  });
+  document.getElementById("problemGradeMitori").style.display =
+    selectedTypes.includes("mitori") ? "block" : "none";
 
-  document.getElementById("problemBasicSetup").style.display = "none";
-  document.getElementById("problemPrintSelect").style.display = "block";
-
+  // 問題生成ボタン
+  document.getElementById(
+    "problemGenerateFromBasicButton"
+  ).style.display =
+    selectedTypes.length > 0 ? "block" : "none";
 }
 
 // =====================

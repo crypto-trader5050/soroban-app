@@ -722,9 +722,7 @@
 
     <header class="problem-basic-header">
       <h1>問題作成</h1>
-      <p>
-        検定・競技の基準と作成する問題を選択してください。
-      </p>
+      <p>検定・競技の基準と作成する問題を選択してください。</p>
     </header>
 
     <!-- ① 検定・競技の基準 -->
@@ -732,141 +730,130 @@
       <h2>① 検定・競技の基準</h2>
 
       <div class="problem-basic-options">
-
         <label class="problem-basic-option">
-          <input type="radio" name="problemStandard"
-                value="zenshuren" checked
-                onchange="updateProblemBasicOptions()">
+          <input type="radio" name="problemStandard" value="zenshuren" checked>
           <span>全珠連</span>
         </label>
 
         <label class="problem-basic-option">
-          <input type="radio" name="problemStandard"
-                value="nichishuren"
-                onchange="updateProblemBasicOptions()">
+          <input type="radio" name="problemStandard" value="nichishuren">
           <span>日珠連</span>
         </label>
 
         <label class="problem-basic-option">
-          <input type="radio" name="problemStandard"
-                value="nissho"
-                onchange="updateProblemBasicOptions()">
+          <input type="radio" name="problemStandard" value="nissho">
           <span>日商</span>
         </label>
 
         <label class="problem-basic-option">
-          <input type="radio" name="problemStandard"
-                value="free"
-                onchange="updateProblemBasicOptions()">
+          <input type="radio" name="problemStandard" value="free">
           <span>自由設定</span>
         </label>
-
       </div>
 
-      <div id="problemFreeNameArea" style="display:none; margin-top:20px;">
-        <h2>自由設定の名称</h2>
-        <input type="text"
-              id="problemExamTitle"
+      <div id="problemFreeNameArea" style="display:none;">
+        <h3>自由設定の名称</h3>
+        <input type="text" id="problemExamTitle"
               class="problem-basic-input"
               placeholder="例：教室オリジナル検定">
       </div>
     </section>
 
-
     <!-- ② 作成する問題種目 -->
     <section class="problem-basic-section">
       <h2>② 作成する問題種目</h2>
+      <p>作成したい種目を選択してください。</p>
 
       <div class="problem-basic-options">
 
         <label class="problem-basic-option">
-          <input type="checkbox"
-                name="problemBasicType"
-                value="kake" checked
-                onchange="updateProblemBasicOptions()">
-          <span>かけ算・かけ暗算</span>
+          <input type="checkbox" name="problemBasicType" value="kake">
+          <span>かけ算</span>
         </label>
+        <div id="problemGradeKake" style="display:none;">
+          <label>かけ算の級・段</label>
+          <select id="problemGradeKakeSelect" class="problem-basic-input">
+            <option value="">選択してください</option>
+          </select>
+        </div>
 
         <label class="problem-basic-option">
-          <input type="checkbox"
-                name="problemBasicType"
-                value="wari" checked
-                onchange="updateProblemBasicOptions()">
-          <span>わり算・わり暗算</span>
+          <input type="checkbox" name="problemBasicType" value="kakeAnzan">
+          <span>かけ暗算</span>
         </label>
+        <div id="problemGradeKakeAnzan" style="display:none;">
+          <label>かけ暗算の級・段</label>
+          <select id="problemGradeKakeAnzanSelect" class="problem-basic-input">
+            <option value="">選択してください</option>
+          </select>
+        </div>
 
         <label class="problem-basic-option">
-          <input type="checkbox"
-                name="problemBasicType"
-                value="mitori" checked
-                onchange="updateProblemBasicOptions()">
-          <span>みとり算・みとり暗算</span>
+          <input type="checkbox" name="problemBasicType" value="wari">
+          <span>わり算</span>
         </label>
+        <div id="problemGradeWari" style="display:none;">
+          <label>わり算の級・段</label>
+          <select id="problemGradeWariSelect" class="problem-basic-input">
+            <option value="">選択してください</option>
+          </select>
+        </div>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="wariAnzan">
+          <span>わり暗算</span>
+        </label>
+        <div id="problemGradeWariAnzan" style="display:none;">
+          <label>わり暗算の級・段</label>
+          <select id="problemGradeWariAnzanSelect" class="problem-basic-input">
+            <option value="">選択してください</option>
+          </select>
+        </div>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="mitori">
+          <span>みとり算</span>
+        </label>
+        <div id="problemGradeMitori" style="display:none;">
+          <label>みとり算の級・段</label>
+          <select id="problemGradeMitoriSelect" class="problem-basic-input">
+            <option value="">選択してください</option>
+          </select>
+        </div>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="mitoriAnzan">
+          <span>みとり暗算</span>
+        </label>
+        <div id="problemGradeMitoriAnzan" style="display:none;">
+          <label>みとり暗算の級・段</label>
+          <select id="problemGradeMitoriAnzanSelect" class="problem-basic-input">
+            <option value="">選択してください</option>
+          </select>
+        </div>
 
       </div>
     </section>
 
-
-    <!-- ③ 級の選択 -->
-    <section id="problemGradeSection"
-            class="problem-basic-section"
-            style="display:none;">
-
-      <h2>③ 級の選択</h2>
-
-      <div id="problemGradeKake" style="display:none; margin-bottom:18px;">
-        <h3>かけ算・かけ暗算</h3>
-        <select id="problemGradeKakeSelect"
-                class="problem-basic-input">
-          <option value="">級を選択してください</option>
-        </select>
-      </div>
-
-      <div id="problemGradeWari" style="display:none; margin-bottom:18px;">
-        <h3>わり算・わり暗算</h3>
-        <select id="problemGradeWariSelect"
-                class="problem-basic-input">
-          <option value="">級を選択してください</option>
-        </select>
-      </div>
-
-      <div id="problemGradeMitori" style="display:none;">
-        <h3>みとり算・みとり暗算</h3>
-        <select id="problemGradeMitoriSelect"
-                class="problem-basic-input">
-          <option value="">級を選択してください</option>
-        </select>
-      </div>
-
-    </section>
-
-
-    <!-- ④ 回数 -->
+    <!-- ③ 回数 -->
     <section class="problem-basic-section">
-      <h2>④ 回数の入力</h2>
-
-      <input type="text"
-            id="problemExamNumber"
+      <h2>③ 回数の入力</h2>
+      <input type="text" id="problemExamNumber"
             class="problem-basic-input"
             placeholder="例：第75回">
     </section>
 
-
-    <!-- 問題生成 -->
-    <button
-      type="button"
-      id="problemGenerateFromBasicButton"
-      class="problem-basic-next"
-      style="display:none;"
-      onclick="generateFromBasicSetup()">
+    <button type="button"
+            id="problemGenerateFromBasicButton"
+            class="problem-basic-next"
+            style="display:none;"
+            onclick="generateFromBasicSetup()">
       問題を生成する
     </button>
 
-
-    <button
-      type="button"
-      class="problem-basic-back"
-      onclick="backHome()">
+    <button type="button"
+            class="problem-basic-back"
+            onclick="backHome()">
       ← ホームへ戻る
     </button>
 
