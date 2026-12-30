@@ -294,6 +294,88 @@ function updateProblemBasicOptions() {
     selectedTypes.length > 0 ? "block" : "none";
 }
 
+
+// ========================================
+// 問題作成・基本設定の選択処理
+// ========================================
+function updateProblemBasicOptions() {
+
+  const types = [
+    { key: "kake", area: "problemGradeKake", select: "problemGradeKakeSelect" },
+    { key: "kakeAnzan", area: "problemGradeKakeAnzan", select: "problemGradeKakeAnzanSelect" },
+    { key: "wari", area: "problemGradeWari", select: "problemGradeWariSelect" },
+    { key: "wariAnzan", area: "problemGradeWariAnzan", select: "problemGradeWariAnzanSelect" },
+    { key: "mitori", area: "problemGradeMitori", select: "problemGradeMitoriSelect" },
+    { key: "mitoriAnzan", area: "problemGradeMitoriAnzan", select: "problemGradeMitoriAnzanSelect" }
+  ];
+
+  const standard = document.querySelector(
+    'input[name="problemStandard"]:checked'
+  )?.value;
+
+  document.getElementById("problemFreeNameArea").style.display =
+    standard === "free" ? "block" : "none";
+
+  const grades = [
+    "10級", "9級", "8級", "7級", "6級",
+    "5級", "4級", "3級", "2級", "1級",
+    "初段", "弐段", "参段", "四段", "五段",
+    "六段", "七段", "八段", "九段", "十段"
+  ];
+
+  let selectedCount = 0;
+
+  types.forEach(item => {
+
+    const checkbox = document.querySelector(
+      `input[name="problemBasicType"][value="${item.key}"]`
+    );
+
+    const area = document.getElementById(item.area);
+    const select = document.getElementById(item.select);
+
+    if (!checkbox || !area || !select) return;
+
+    if (checkbox.checked) {
+
+      selectedCount++;
+      area.style.display = "block";
+
+      if (select.options.length <= 1) {
+        grades.forEach(grade => {
+          const option = document.createElement("option");
+          option.value = grade;
+          option.textContent = grade;
+          select.appendChild(option);
+        });
+      }
+
+    } else {
+
+      area.style.display = "none";
+
+    }
+
+  });
+
+  document.getElementById("problemGenerateFromBasicButton").style.display =
+    selectedCount > 0 ? "block" : "none";
+}
+
+
+// 選択項目の変更を監視
+document.querySelectorAll(
+  'input[name="problemStandard"], input[name="problemBasicType"]'
+).forEach(input => {
+
+  input.addEventListener("change", updateProblemBasicOptions);
+
+});
+
+// 初期表示
+updateProblemBasicOptions();
+
+
 // =====================
 // 読み上げ画面へ
 // =====================
