@@ -255,45 +255,6 @@ function goPrint() {
 
 }
 
-// =====================
-// 問題作成・基本設定の表示更新
-// =====================
-function updateProblemBasicOptions() {
-
-  const selectedTypes = Array.from(
-    document.querySelectorAll(
-      'input[name="problemBasicType"]:checked'
-    )
-  ).map(input => input.value);
-
-  // 自由設定の名称欄
-  const standard = document.querySelector(
-    'input[name="problemStandard"]:checked'
-  )?.value;
-
-  document.getElementById("problemFreeNameArea").style.display =
-    standard === "free" ? "block" : "none";
-
-  // 選択された種目ごとに級の欄を表示
-  document.getElementById("problemGradeSection").style.display =
-    selectedTypes.length > 0 ? "block" : "none";
-
-  document.getElementById("problemGradeKake").style.display =
-    selectedTypes.includes("kake") ? "block" : "none";
-
-  document.getElementById("problemGradeWari").style.display =
-    selectedTypes.includes("wari") ? "block" : "none";
-
-  document.getElementById("problemGradeMitori").style.display =
-    selectedTypes.includes("mitori") ? "block" : "none";
-
-  // 問題生成ボタン
-  document.getElementById(
-    "problemGenerateFromBasicButton"
-  ).style.display =
-    selectedTypes.length > 0 ? "block" : "none";
-}
-
 // ========================================
 // 問題作成・基本設定の選択処理
 // ========================================
@@ -394,6 +355,35 @@ function updateProblemBasicOptions() {
 
 }
 
+// ========================================
+// 基本設定から従来の問題作成画面へ
+// ========================================
+function generateFromBasicSetup() {
+
+  const standard = document.querySelector(
+    'input[name="problemStandard"]:checked'
+  )?.value;
+
+  if (!standard) {
+    alert("検定・競技の基準を選択してください。");
+    return;
+  }
+
+  // 自由設定の場合は従来の3つのカードを表示
+  if (standard === "free") {
+
+    document.getElementById("problemBasicSetup").style.display = "none";
+
+    document.getElementById("problemPrintSelect").style.display = "block";
+
+    return;
+  }
+
+  document.getElementById("problemBasicSetup").style.display = "none";
+
+  document.getElementById("problemPrintSelect").style.display = "block";
+
+}
 
 // ========================================
 // 選択項目の変更を監視
