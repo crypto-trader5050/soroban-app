@@ -294,7 +294,6 @@ function updateProblemBasicOptions() {
     selectedTypes.length > 0 ? "block" : "none";
 }
 
-
 // ========================================
 // 問題作成・基本設定の選択処理
 // ========================================
@@ -309,13 +308,19 @@ function updateProblemBasicOptions() {
     { key: "mitoriAnzan", area: "problemGradeMitoriAnzan", select: "problemGradeMitoriAnzanSelect" }
   ];
 
+  // 検定・競技の基準
   const standard = document.querySelector(
     'input[name="problemStandard"]:checked'
   )?.value;
 
-  document.getElementById("problemFreeNameArea").style.display =
-    standard === "free" ? "block" : "none";
+  const freeNameArea = document.getElementById("problemFreeNameArea");
 
+  if (freeNameArea) {
+    freeNameArea.style.display =
+      standard === "free" ? "block" : "none";
+  }
+
+  // 級・段の選択肢
   const grades = [
     "10級", "9級", "8級", "7級", "6級",
     "5級", "4級", "3級", "2級", "1級",
@@ -325,6 +330,7 @@ function updateProblemBasicOptions() {
 
   let selectedCount = 0;
 
+  // 選択された種目だけ級・段を表示
   types.forEach(item => {
 
     const checkbox = document.querySelector(
@@ -339,15 +345,23 @@ function updateProblemBasicOptions() {
     if (checkbox.checked) {
 
       selectedCount++;
+
       area.style.display = "block";
 
+      // 選択肢がまだ入っていない場合だけ追加
       if (select.options.length <= 1) {
+
         grades.forEach(grade => {
+
           const option = document.createElement("option");
+
           option.value = grade;
           option.textContent = grade;
+
           select.appendChild(option);
+
         });
+
       }
 
     } else {
@@ -358,12 +372,32 @@ function updateProblemBasicOptions() {
 
   });
 
-  document.getElementById("problemGenerateFromBasicButton").style.display =
-    selectedCount > 0 ? "block" : "none";
+  // 級・段設定エリア全体の表示
+  const gradeSelections = document.getElementById(
+    "problemGradeSelections"
+  );
+
+  if (gradeSelections) {
+    gradeSelections.style.display =
+      selectedCount > 0 ? "block" : "none";
+  }
+
+  // 問題生成ボタンの表示
+  const generateButton = document.getElementById(
+    "problemGenerateFromBasicButton"
+  );
+
+  if (generateButton) {
+    generateButton.style.display =
+      selectedCount > 0 ? "block" : "none";
+  }
+
 }
 
 
+// ========================================
 // 選択項目の変更を監視
+// ========================================
 document.querySelectorAll(
   'input[name="problemStandard"], input[name="problemBasicType"]'
 ).forEach(input => {
@@ -372,7 +406,10 @@ document.querySelectorAll(
 
 });
 
+
+// ========================================
 // 初期表示
+// ========================================
 updateProblemBasicOptions();
 
 

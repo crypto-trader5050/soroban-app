@@ -764,12 +764,47 @@
       <h2>② 作成する問題種目</h2>
       <p>作成したい種目を選択してください。</p>
 
+      <!-- 種目のチェック欄 -->
       <div class="problem-basic-options">
 
         <label class="problem-basic-option">
           <input type="checkbox" name="problemBasicType" value="kake">
           <span>かけ算</span>
         </label>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="kakeAnzan">
+          <span>かけ暗算</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="wari">
+          <span>わり算</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="wariAnzan">
+          <span>わり暗算</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="mitori">
+          <span>みとり算</span>
+        </label>
+
+        <label class="problem-basic-option">
+          <input type="checkbox" name="problemBasicType" value="mitoriAnzan">
+          <span>みとり暗算</span>
+        </label>
+
+      </div>
+
+      <!-- 選択した種目の級・段設定 -->
+      <div id="problemGradeSelections"
+          style="display:none; margin-top:20px;">
+
+        <h3>選択した種目の級・段</h3>
+
         <div id="problemGradeKake" style="display:none;">
           <label>かけ算の級・段</label>
           <select id="problemGradeKakeSelect" class="problem-basic-input">
@@ -777,10 +812,6 @@
           </select>
         </div>
 
-        <label class="problem-basic-option">
-          <input type="checkbox" name="problemBasicType" value="kakeAnzan">
-          <span>かけ暗算</span>
-        </label>
         <div id="problemGradeKakeAnzan" style="display:none;">
           <label>かけ暗算の級・段</label>
           <select id="problemGradeKakeAnzanSelect" class="problem-basic-input">
@@ -788,10 +819,6 @@
           </select>
         </div>
 
-        <label class="problem-basic-option">
-          <input type="checkbox" name="problemBasicType" value="wari">
-          <span>わり算</span>
-        </label>
         <div id="problemGradeWari" style="display:none;">
           <label>わり算の級・段</label>
           <select id="problemGradeWariSelect" class="problem-basic-input">
@@ -799,10 +826,6 @@
           </select>
         </div>
 
-        <label class="problem-basic-option">
-          <input type="checkbox" name="problemBasicType" value="wariAnzan">
-          <span>わり暗算</span>
-        </label>
         <div id="problemGradeWariAnzan" style="display:none;">
           <label>わり暗算の級・段</label>
           <select id="problemGradeWariAnzanSelect" class="problem-basic-input">
@@ -810,10 +833,6 @@
           </select>
         </div>
 
-        <label class="problem-basic-option">
-          <input type="checkbox" name="problemBasicType" value="mitori">
-          <span>みとり算</span>
-        </label>
         <div id="problemGradeMitori" style="display:none;">
           <label>みとり算の級・段</label>
           <select id="problemGradeMitoriSelect" class="problem-basic-input">
@@ -821,10 +840,6 @@
           </select>
         </div>
 
-        <label class="problem-basic-option">
-          <input type="checkbox" name="problemBasicType" value="mitoriAnzan">
-          <span>みとり暗算</span>
-        </label>
         <div id="problemGradeMitoriAnzan" style="display:none;">
           <label>みとり暗算の級・段</label>
           <select id="problemGradeMitoriAnzanSelect" class="problem-basic-input">
